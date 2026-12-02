@@ -3,17 +3,9 @@ export const siteConfig = {
   givenName: "Bhargav",
   familyName: "Krishna",
   role: "Technical Product & Research Lead",
-  positioning:
-    "I'm focused on developing and evaluating hybrid quantum-classical algorithms for computationally challenging problems. My work includes designing and implementing quantum algorithms, benchmarking them against classical methods, analyzing performance, and building practical solutions for real-world applications.",
-  focus:
-    "I currently focus on developing hybrid algorithms for strongly correlated electronic systems in computational drug discovery, while exploring practical use cases where quantum computing can deliver meaningful value alongside classical computing.",
-  background:
-    "Previously, I worked at PwC India as an Associate in Risk Consulting, where I analyzed security data and worked with clients to identify risks and implement effective solutions.",
-  broaderInterests:
-    "Broader interests: quantum error correction, quantum communication, post-quantum cryptography, and quantum computing for finance.",
+  // Used for search results and link previews.
   description:
-    "Bhargav Krishna is a Quantum Algorithm Engineer developing and evaluating hybrid quantum-classical algorithms: algorithm design, benchmarking against classical methods, performance analysis, and hybrid workflow development.",
-  location: "Warangal, Telangana",
+    "Resume of Bhargav Krishna, Technical Product & Research Lead at Quantum Integrated Machines: product discovery, user research, and hybrid quantum-classical algorithms for drug discovery.",
   email: "cbky2603@gmail.com",
   github: "https://github.com/bhargavkcy",
   linkedin: "https://www.linkedin.com/in/bhargav2603/",

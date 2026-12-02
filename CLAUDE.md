@@ -1,30 +1,37 @@
-# Portfolio — bhargavkcy.github.io
+# Resume site — bhargavkcy.github.io
 
-Astro static site. Personal portfolio for Bhargav Krishna, quantum algorithm engineer.
+Astro static site: a single-page resume for Bhargav Krishna.
 
 ## Stack
 
 - Astro 6 (`output: "static"`), TypeScript, no UI framework
-- Pagefind for search (build-time index only — search does not work in `astro dev`)
-- Content collections in `src/content/` (blog, projects, interests), schema-validated
+- One page, `src/pages/index.astro`; `/resume/` and `/cv/` redirect to `/`
 - Deploys to GitHub Pages via GitHub Actions on push to `main`
 
 ## Commands
 
 ```bash
 npm run dev       # localhost:4321
-npm run build     # astro build + pagefind index -> dist/
-npm run preview   # serve the production build (use this to test search)
+npm run build     # static build -> dist/
+npm run preview   # serve the production build
 npm run validate  # format:check + astro check + build
 ```
 
+## Where things live
+
+- `src/data/resume.ts` — all resume content (experience, education, skills)
+- `src/config.ts` — name, role, contact links, resume PDF path, nav
+- `public/P_Bhargav_resume_new.pdf` — the PDF behind "View resume" / "Download"
+- `src/assets/bhargav-profile.png` — profile photo (Astro converts it to WebP)
+
 ## Gotchas
 
-- `trailingSlash: "always"` in `astro.config.mjs` — `/blog` 404s, `/blog/` works
-- Site content lives in data files, not templates: `src/config.ts` (identity, nav),
-  `src/data/resume.ts` (resume), `src/data/repositories.ts` (repo fallbacks)
+- `trailingSlash: "always"` in `astro.config.mjs` — `/resume` 404s, `/resume/` works
 - Run `npx prettier --write` on changed files before committing; `npm run validate`
   fails on format drift
+- Security: this repo was previously infected with obfuscated code appended to
+  `astro.config.mjs` (hidden after long runs of spaces) and an `api.js` run from
+  npm scripts. If either file changes unexpectedly, inspect it before running anything.
 
 ## Skill routing
 

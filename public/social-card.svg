@@ -20,6 +20,6 @@
     <circle cx="958" cy="315" r="15" fill="#fff" stroke="none"/>
   </g>
   <text x="90" y="280" fill="#fff" font-family="Inter,Segoe UI,sans-serif" font-size="76" font-weight="300">Bhargav <tspan font-weight="650">Krishna</tspan></text>
-  <text x="94" y="350" fill="#E4DED2" font-family="Inter,Segoe UI,sans-serif" font-size="30">Quantum Algorithm Engineer</text>
+  <text x="94" y="350" fill="#E4DED2" font-family="Inter,Segoe UI,sans-serif" font-size="30">Technical Product &amp; Research Lead</text>
   <rect x="94" y="396" width="310" height="5" rx="2" fill="url(#line)"/>
 </svg>

@@ -1,8 +1,5 @@
 import sitemap from "@astrojs/sitemap";
-import { unified } from "@astrojs/markdown-remark";
 import { defineConfig } from "astro/config";
-import rehypeKatex from "rehype-katex";
-import remarkMath from "remark-math";
 
 export default defineConfig({
   site: "https://bhargavkcy.github.io",
@@ -13,23 +10,10 @@ export default defineConfig({
       filter: (page) => !["/cv/", "/resume/"].some((path) => page.includes(path)),
     }),
   ],
-  // The resume is now the home page; keep old URLs working.
+  // The resume is the home page; keep old URLs working.
   redirects: {
     "/cv/": "/",
     "/resume/": "/",
-  },
-  markdown: {
-    processor: unified({
-      remarkPlugins: [remarkMath],
-      rehypePlugins: [rehypeKatex],
-    }),
-    shikiConfig: {
-      themes: {
-        light: "github-light",
-        dark: "github-dark",
-      },
-      wrap: true,
-    },
   },
   trailingSlash: "always",
 });
