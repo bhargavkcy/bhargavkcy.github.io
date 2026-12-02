@@ -15,10 +15,10 @@ export const siteConfig = {
     "Bhargav Krishna is a Quantum Algorithm Engineer developing and evaluating hybrid quantum-classical algorithms: algorithm design, benchmarking against classical methods, performance analysis, and hybrid workflow development.",
   location: "Warangal, Telangana",
   email: "cbky2603@gmail.com",
-  github: "https://github.com/bhargav2603",
+  github: "https://github.com/bhargavkcy",
   linkedin: "https://www.linkedin.com/in/bhargav2603/",
   resume: "/P_Bhargav_resume_new.pdf",
-  url: "https://bhargav2603.github.io",
+  url: "https://bhargavkcy.github.io",
   nav: [{ label: "Resume", href: "/" }],
 } as const;
 

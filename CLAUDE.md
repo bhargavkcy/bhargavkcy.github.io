@@ -1,4 +1,4 @@
-# Portfolio — bhargav2603.github.io
+# Portfolio — bhargavkcy.github.io
 
 Astro static site. Personal portfolio for Bhargav Krishna, quantum algorithm engineer.
 

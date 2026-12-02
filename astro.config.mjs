@@ -5,7 +5,7 @@ import rehypeKatex from "rehype-katex";
 import remarkMath from "remark-math";
 
 export default defineConfig({
-  site: "https://bhargav2603.github.io",
+  site: "https://bhargavkcy.github.io",
   output: "static",
   integrations: [
     // Redirect stubs are not content; keep them out of the sitemap.
