@@ -8,7 +8,7 @@ export const siteConfig = {
     "Resume of Bhargav Krishna, Technical Product & Research Lead at Quantum Integrated Machines: product discovery, user research, and hybrid quantum-classical algorithms for drug discovery.",
   email: "cbky2603@gmail.com",
   github: "https://github.com/bhargavkcy",
-  linkedin: "https://www.linkedin.com/in/bhargav2603/",
+  linkedin: "https://www.linkedin.com/in/bhargavkcy/",
   resume: "/P_Bhargav_resume_new.pdf",
   url: "https://bhargavkcy.github.io",
   nav: [{ label: "Resume", href: "/" }],
