@@ -1,474 +1,319 @@
 ---
 import { Image } from "astro:assets";
-import { getCollection } from "astro:content";
 import profileImage from "../assets/bhargav-profile.png";
-import BrandIcon from "../components/BrandIcon.astro";
 import Icon from "../components/Icon.astro";
-import LearningNote from "../components/LearningNote.astro";
-import ProjectCard from "../components/ProjectCard.astro";
-import SocialLinks from "../components/SocialLinks.astro";
 import { siteConfig } from "../config";
+import { resume } from "../data/resume";
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-const projects = (await getCollection("projects"))
-  .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 2);
-
-const recentPosts = (await getCollection("blog", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
-
-const recentInterests = (await getCollection("interests"))
-  .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 4);
 ---
 
-<BaseLayout>
+<BaseLayout description={siteConfig.description}>
   <div class="page container" data-pagefind-body>
-    <section class="about-hero">
-      <div class="about-copy">
-        <h1>Bhargav <strong>Krishna</strong></h1>
-        <p class="subtitle">{siteConfig.role}</p>
-        <div class="bio">
-          <p>{siteConfig.positioning}</p>
-          <p>{siteConfig.focus}</p>
-          <p>{siteConfig.background}</p>
-        </div>
-        <p class="broader-interests">{siteConfig.broaderInterests}</p>
-        <div class="hero-actions">
-          <a class="button" href="/projects/">Research & projects <Icon name="arrow" size={17} /></a
-          >
-          <a class="button secondary" href="/resume/">View resume <Icon name="arrow" size={17} /></a
-          >
-        </div>
-        <SocialLinks />
-      </div>
-      <div class="hero-side">
-        <figure class="profile">
-          <Image
-            src={profileImage}
-            alt="Professional portrait of Bhargav Krishna"
-            widths={[320, 480, 640]}
-            sizes="(max-width: 700px) 72vw, 300px"
-            format="webp"
-            quality={84}
-            loading="eager"
-          />
-        </figure>
-        <LearningNote />
-      </div>
-    </section>
-
-    <section class="selected-work">
-      <div class="section-heading">
+    <header class="resume-header">
+      <div class="identity">
+        <Image
+          class="profile-photo"
+          src={profileImage}
+          alt="Portrait of Bhargav Krishna"
+          widths={[160, 240, 320]}
+          sizes="140px"
+          format="webp"
+          quality={84}
+          loading="eager"
+        />
         <div>
-          <h2>Projects</h2>
+          <h1>Bhargav Krishna</h1>
+          <p class="resume-role">{siteConfig.role}</p>
         </div>
-        <a href="/projects/">All projects <Icon name="arrow" size={16} /></a>
       </div>
-      <div class="card-grid">
+      <div class="resume-actions">
+        <a class="button" href={siteConfig.resume} target="_blank" rel="noreferrer">
+          View resume <Icon name="external" size={16} />
+        </a>
+        <a class="button secondary" href={siteConfig.resume} download="Bhargav-Krishna-Resume.pdf">
+          Download <Icon name="download" size={17} />
+        </a>
+      </div>
+    </header>
+
+    <div class="contact-strip">
+      <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+      <a href={siteConfig.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href={siteConfig.github} target="_blank" rel="noreferrer">GitHub</a>
+    </div>
+
+    <section class="resume-section">
+      <h2>Work experience</h2>
+      <div class="timeline">
         {
-          projects.map((project) => (
-            <ProjectCard id={project.id} data={project.data} headingLevel={3} />
+          resume.experience.map((item) => (
+            <article class="timeline-item">
+              <div class="period">{item.period}</div>
+              <div class="entry">
+                <h3>{item.role}</h3>
+                <p class="organization">
+                  {"url" in item && item.url ? (
+                    <a href={item.url} target="_blank" rel="noreferrer">
+                      {item.organization}
+                    </a>
+                  ) : (
+                    item.organization
+                  )}
+                  {"location" in item && item.location && <span> · {item.location}</span>}
+                </p>
+                <ul>
+                  {item.bullets.map((bullet) => (
+                    <li>{bullet}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
           ))
         }
       </div>
     </section>
 
-    <div class="mini-grid">
-      <section aria-labelledby="blogs-heading">
-        <div class="mini-head">
-          <h2 id="blogs-heading">Blogs</h2>
-          <a href="/blog/">All posts <Icon name="arrow" size={15} /></a>
-        </div>
-        <ul class="mini-list">
-          {
-            recentPosts.map((post) => (
-              <li>
-                <a href={`/blog/${post.id}/`}>
-                  <span class="mini-main">
-                    <span class="mini-title">{post.data.title}</span>
-                    <span class="mini-meta">
-                      {post.data.category} · {post.data.readingTime ?? "read"}
-                    </span>
-                  </span>
-                  <span class="mini-arrow" aria-hidden="true">
-                    <Icon name="arrow" size={15} />
-                  </span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-
-      <section aria-labelledby="interests-heading">
-        <div class="mini-head">
-          <h2 id="interests-heading">Interests</h2>
-          <a href="/interests/">All interests <Icon name="arrow" size={15} /></a>
-        </div>
-        <ul class="mini-list">
-          {
-            recentInterests.map((interest) => (
-              <li>
-                <a href={interest.data.url} target="_blank" rel="noreferrer">
-                  <span class="mini-main">
-                    <span class="mini-title">{interest.data.title}</span>
-                    <span class="mini-meta">
-                      {interest.data.creator} · {interest.data.category}
-                    </span>
-                  </span>
-                  <span class="mini-arrow" aria-hidden="true">
-                    <Icon name="external" size={14} />
-                  </span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-    </div>
-
-    <section class="contact-note" id="contact">
-      <p class="eyebrow">Contact</p>
-      <h2>Get in touch</h2>
-      <p>Always happy to connect and have a discussion — feel free to reach out.</p>
-      <div class="contact-links" aria-label="Contact links">
-        <a
-          href={siteConfig.linkedin}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Connect with Bhargav on LinkedIn"
-        >
-          <BrandIcon name="linkedin" size={22} />
-        </a>
-        <a
-          class="email-trigger"
-          href={`mailto:${siteConfig.email}`}
-          data-email={siteConfig.email}
-          aria-label="Show Bhargav's email address"
-        >
-          <BrandIcon name="gmail" size={22} />
-        </a>
-        <span class="email-reveal" hidden aria-live="polite"></span>
+    <section class="resume-section">
+      <h2>Education</h2>
+      <div class="timeline">
+        {
+          resume.education.map((item) => (
+            <article class="timeline-item">
+              <div class="period">{item.period}</div>
+              <div class="entry">
+                <h3>{item.degree}</h3>
+                <p class="organization">{item.institution}</p>
+                <p>{item.details}</p>
+              </div>
+            </article>
+          ))
+        }
       </div>
     </section>
 
-    <script>
-      // The mail icon reveals the address in place instead of handing the click
-      // to a mail client, and copies it as a convenience when the browser allows.
-      const trigger = document.querySelector<HTMLAnchorElement>(".email-trigger");
-      const reveal = document.querySelector<HTMLElement>(".email-reveal");
+    <section class="resume-section">
+      <h2>Leadership experience</h2>
+      <div class="timeline compact">
+        {
+          resume.leadership.map((item) => (
+            <article class="timeline-item">
+              <div class="period">{item.period}</div>
+              <div class="entry">
+                <h3>{item.role}</h3>
+                <p class="organization">{item.organization}</p>
+                <ul>
+                  {item.bullets.map((bullet) => (
+                    <li>{bullet}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
 
-      if (trigger && reveal) {
-        const email = trigger.dataset.email ?? "";
-        trigger.setAttribute("aria-expanded", "false");
-
-        trigger.addEventListener("click", (event) => {
-          event.preventDefault();
-          reveal.textContent = email;
-          reveal.hidden = false;
-          trigger.setAttribute("aria-expanded", "true");
-
-          navigator.clipboard
-            ?.writeText(email)
-            .then(() => {
-              reveal.dataset.copied = "true";
-              window.setTimeout(() => delete reveal.dataset.copied, 1800);
-            })
-            .catch(() => {
-              /* Clipboard blocked; the address is visible either way. */
-            });
-        });
-      }
-    </script>
+    <section class="resume-section two-column-section">
+      <div>
+        <h2>Skills</h2>
+        {
+          resume.skills.map((skill) => (
+            <div class="skill-group">
+              <h3>{skill.group}</h3>
+              <div>
+                {skill.items.map((item) => (
+                  <span class="pill">{item}</span>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <div>
+        <h2>Additional information</h2>
+        <ul class="interest-list">{resume.interests.map((interest) => <li>{interest}</li>)}</ul>
+      </div>
+    </section>
   </div>
 </BaseLayout>
 
 <style>
-  .about-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: clamp(2rem, 7vw, 5rem);
-    align-items: start;
+  .resume-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
   }
 
-  h1 {
-    margin-bottom: 0.1rem;
-    font-size: clamp(2.8rem, 6vw, 3.5rem);
+  .resume-header > div {
+    max-width: 690px;
+  }
+
+  .resume-header h1 {
+    margin-bottom: 0.5rem;
+    font-size: clamp(2.3rem, 5vw, 2.7rem);
+    font-weight: 650;
+  }
+
+  .resume-header p {
+    color: var(--muted);
+  }
+
+  .resume-header .resume-role {
+    margin-bottom: 0;
+    color: var(--text);
+    font-size: 1rem;
     font-weight: 620;
   }
 
-  h1 strong {
-    font-weight: 720;
-  }
-
-  .subtitle {
-    margin-bottom: 1.6rem;
-    color: var(--muted);
-    font-size: 1.125rem;
-    font-weight: 500;
-  }
-
-  .bio {
-    max-width: 66ch;
-    color: var(--body-text);
-  }
-
-  .broader-interests {
-    max-width: 66ch;
-    margin: 1rem 0 0;
-    color: var(--faint);
-    font-size: 0.82rem;
-    line-height: 1.6;
-  }
-
-  .hero-actions {
+  .identity {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-    margin: 1.55rem 0 1.2rem;
+    align-items: center;
+    gap: 1.5rem;
   }
 
-  .hero-side {
-    display: grid;
-    gap: 1.1rem;
-  }
-
-  .profile {
-    margin: 0;
-  }
-
-  .profile :global(img) {
-    width: 100%;
-    aspect-ratio: 1;
-    border-radius: var(--radius);
+  .identity :global(.profile-photo) {
+    flex: 0 0 auto;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
     object-fit: cover;
     box-shadow: var(--shadow);
   }
 
-  .selected-work {
-    margin-top: 4.5rem;
-  }
-
-  .section-heading {
+  .resume-actions {
     display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    gap: 0.6rem;
   }
 
-  .section-heading .eyebrow {
-    margin-bottom: 0.3rem;
+  .contact-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 1.2rem;
+    border-block: 1px solid var(--border);
+    padding-block: 0.7rem;
+    color: var(--muted);
+    font-size: 0.82rem;
   }
 
-  .section-heading h2 {
+  .resume-section {
+    margin-top: 3rem;
+  }
+
+  .resume-section > h2,
+  .two-column-section h2 {
+    margin: 0 0 1.2rem;
+    font-size: 1.5rem;
+    font-weight: 620;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 1.5rem;
+    border-top: 1px solid var(--border);
+    padding-block: 1.25rem;
+  }
+
+  .period {
+    padding-top: 0.15rem;
+    color: var(--text);
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.84rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .entry h3 {
     margin: 0;
-    font-size: 1.7rem;
+    font-size: 1.08rem;
+    font-weight: 650;
   }
 
-  .section-heading > a {
-    display: inline-flex;
-    min-height: 44px;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.875rem;
+  .organization {
+    margin: 0.18rem 0 0.65rem;
+    color: var(--muted);
+    font-size: 0.9rem;
   }
 
-  .mini-grid {
+  .organization span {
+    color: var(--faint);
+  }
+
+  .entry li,
+  .entry > p:not(.organization) {
+    color: var(--body-text);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .entry li + li {
+    margin-top: 0.38rem;
+  }
+
+  .compact .timeline-item {
+    padding-block: 1rem;
+  }
+
+  .two-column-section {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: clamp(2rem, 5vw, 3.5rem);
-    margin-top: 4rem;
+    gap: 3rem;
   }
 
-  .mini-head {
+  .skill-group {
+    margin-bottom: 1.15rem;
+  }
+
+  .skill-group h3 {
+    margin: 0 0 0.45rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .skill-group > div {
     display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 1rem;
-    border-bottom: 1px solid var(--border-strong);
-    padding-bottom: 0.6rem;
-    margin-bottom: 0.2rem;
+    flex-wrap: wrap;
+    gap: 0.35rem;
   }
 
-  .mini-head h2 {
-    margin: 0;
-    font-size: 1.3rem;
-    font-weight: 620;
+  .interest-list {
+    color: var(--body-text);
+    font-size: 0.9rem;
   }
 
-  .mini-head a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    color: var(--muted);
-    font-size: 0.78rem;
-    white-space: nowrap;
-  }
-
-  .mini-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .mini-list li + li {
-    border-top: 1px solid var(--border);
-  }
-
-  .mini-list a {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.75rem;
-    min-height: 44px;
-    margin-inline: -0.6rem;
-    border-radius: var(--radius);
-    padding: 0.7rem 0.6rem;
-    color: var(--text);
-    transition: background 160ms ease;
-  }
-
-  .mini-main {
-    display: grid;
-    gap: 0.15rem;
-    min-width: 0;
-  }
-
-  .mini-title {
-    font-size: 0.92rem;
-    font-weight: 560;
-    line-height: 1.35;
-    /* Half-width column; justifying these short titles stretches the words. */
-    text-align: left;
-    text-wrap: pretty;
-  }
-
-  .mini-meta {
-    color: var(--faint);
-    font-size: 0.72rem;
-    letter-spacing: 0.02em;
-  }
-
-  .mini-arrow {
-    display: grid;
-    flex: 0 0 auto;
-    place-items: center;
-    color: var(--faint);
-    opacity: 0;
-    transition:
-      opacity 160ms ease,
-      transform 160ms ease;
-  }
-
-  @media (hover: hover) {
-    .mini-list a:hover {
-      background: var(--surface);
-      color: var(--accent);
-      text-decoration: none;
+  @media (max-width: 700px) {
+    .resume-header,
+    .two-column-section {
+      display: block;
     }
 
-    .mini-list a:hover .mini-arrow {
-      opacity: 1;
-      transform: translateX(2px);
-      color: var(--accent);
+    .resume-actions {
+      margin-top: 1rem;
     }
-  }
 
-  .mini-list a:focus-visible .mini-arrow {
-    opacity: 1;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .mini-list a,
-    .mini-arrow {
-      transition: none;
+    .identity {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
     }
-  }
 
-  .contact-note {
-    margin-top: 2.5rem;
-    border-top: 1px solid var(--border);
-    padding-top: 1.5rem;
-    /* Linked to as #contact from the "Get in touch" note on other pages. */
-    scroll-margin-top: 5rem;
-  }
+    .identity :global(.profile-photo) {
+      width: 104px;
+      height: 104px;
+    }
 
-  .contact-note h2 {
-    max-width: 610px;
-    margin: 0 0 0.7rem;
-    font-size: 1.75rem;
-  }
-
-  .contact-note p:not(.eyebrow) {
-    max-width: 650px;
-    color: var(--muted);
-  }
-
-  .contact-links {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    margin-top: 1rem;
-  }
-
-  .contact-links a {
-    display: inline-flex;
-    width: 44px;
-    height: 44px;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    color: var(--muted);
-  }
-
-  .contact-links a:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    text-decoration: none;
-  }
-
-  .email-reveal {
-    display: inline-flex;
-    min-height: 44px;
-    align-items: center;
-    color: var(--text);
-    font-size: 0.94rem;
-    /* One click selects the whole address for copying by hand. */
-    user-select: all;
-  }
-
-  .email-reveal[data-copied]::after {
-    margin-left: 0.55rem;
-    color: var(--faint);
-    font-size: 0.7rem;
-    font-weight: 620;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    user-select: none;
-    content: "Copied";
-  }
-
-  @media (max-width: 760px) {
-    .about-hero {
+    .timeline-item {
       grid-template-columns: 1fr;
+      gap: 0.4rem;
     }
 
-    .profile {
-      max-width: 260px;
-    }
-
-    .hero-side {
-      max-width: 420px;
-    }
-
-    .mini-grid {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-      margin-top: 3rem;
+    .two-column-section > div + div {
+      margin-top: 2.5rem;
     }
   }
 </style>

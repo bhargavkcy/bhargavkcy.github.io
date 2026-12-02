@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Bhargav Krishna",
   givenName: "Bhargav",
   familyName: "Krishna",
-  role: "Quantum Algorithm Engineer",
+  role: "Technical Product & Research Lead",
   positioning:
     "I'm focused on developing and evaluating hybrid quantum-classical algorithms for computationally challenging problems. My work includes designing and implementing quantum algorithms, benchmarking them against classical methods, analyzing performance, and building practical solutions for real-world applications.",
   focus:
@@ -17,15 +17,9 @@ export const siteConfig = {
   email: "cbky2603@gmail.com",
   github: "https://github.com/bhargav2603",
   linkedin: "https://www.linkedin.com/in/bhargav2603/",
-  resume: "/Bhargav-Krishna-Resume.pdf",
+  resume: "/P_Bhargav_resume_new.pdf",
   url: "https://bhargav2603.github.io",
-  nav: [
-    { label: "About", href: "/" },
-    { label: "Resume", href: "/resume/" },
-    { label: "Research & Projects", href: "/projects/" },
-    { label: "Blogs", href: "/blog/" },
-    { label: "Interests", href: "/interests/" },
-  ],
+  nav: [{ label: "Resume", href: "/" }],
 } as const;
 
 export type NavItem = (typeof siteConfig.nav)[number];
