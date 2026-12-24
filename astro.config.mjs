@@ -5,15 +5,13 @@ export default defineConfig({
   site: "https://bhargavkcy.github.io",
   output: "static",
   integrations: [
-    // Redirect stubs are not content; keep them out of the sitemap.
+    // Keep the legacy redirect out of the sitemap.
     sitemap({
-      filter: (page) => !["/cv/", "/resume/"].some((path) => page.includes(path)),
+      filter: (page) => !page.endsWith("/cv/"),
     }),
   ],
-  // The resume is the home page; keep old URLs working.
   redirects: {
-    "/cv/": "/",
-    "/resume/": "/",
+    "/cv/": "/resume/",
   },
   trailingSlash: "always",
 });

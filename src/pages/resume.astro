@@ -1,0 +1,74 @@
+---
+import { Image } from "astro:assets";
+import firstPage from "../assets/resume-page-1.png";
+import secondPage from "../assets/resume-page-2.png";
+import { siteConfig } from "../config";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Résumé | {siteConfig.name}</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Bhargav Krishna’s résumé</h1>
+        <a href={siteConfig.resumePdf} download="Bhargav-Krishna-Resume.pdf">Download PDF</a>
+      </header>
+      <Image
+        src={firstPage}
+        alt="Page 1 of the résumé. Education, work experience, campus leadership and product skills."
+        format="webp"
+        quality={95}
+        loading="eager"
+      />
+      <Image
+        src={secondPage}
+        alt="Page 2 of the résumé. Technical and professional skills, volunteering and interests."
+        format="webp"
+        quality={95}
+      />
+    </main>
+  </body>
+</html>
+
+<style>
+  :global(html) {
+    color-scheme: only light;
+    background: #fff;
+    color: #181818;
+    font-family: system-ui, sans-serif;
+  }
+  main {
+    max-width: 56rem;
+    margin-inline: auto;
+  }
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding: 1rem 0;
+  }
+  h1 {
+    font-size: clamp(1rem, 4vw, 1.25rem);
+    margin: 0;
+  }
+  a {
+    color: #173baa;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #ddd;
+    box-sizing: border-box;
+    margin-bottom: 1rem;
+  }
+</style>

@@ -6,7 +6,7 @@ Astro static portfolio for Bhargav Krishna.
 
 - Astro 6 (`output: "static"`), TypeScript, no UI framework
 - Pages for Home, Work, Experience, My Story and Beyond Work
-- `/resume/` and `/cv/` redirect to `/`
+- `/resume/` displays the résumé, and `/cv/` redirects there
 - Deploys to GitHub Pages via GitHub Actions on push to `main`
 
 ## Commands
@@ -25,7 +25,9 @@ npm test          # checks the drum maths
 - `src/scripts/membrane.ts` and `src/scripts/drum.ts` — physics and animation for the footer pattern
 - `src/data/resume.ts` — all resume content (experience, education, skills)
 - `src/config.ts` — name, role, contact links, resume PDF path, nav
-- `public/P_Bhargav_resume_new.pdf` — the PDF behind "View resume" / "Download"
+- `public/P_Bhargav_resume_new.pdf` — the downloadable résumé
+- `src/assets/resume-page-*.png` — light résumé previews. Regenerate after updating the PDF with
+  `pdftoppm -r 190 -png public/P_Bhargav_resume_new.pdf src/assets/resume-page`.
 - `src/assets/cover-art.png` and `src/assets/interests.png` — portfolio illustrations
 
 ## Gotchas

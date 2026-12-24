@@ -9,7 +9,8 @@ export const siteConfig = {
   email: "cbky2603@gmail.com",
   github: "https://github.com/bhargavkcy",
   linkedin: "https://www.linkedin.com/in/bhargavkcy/",
-  resume: "/P_Bhargav_resume_new.pdf",
+  resume: "/resume/",
+  resumePdf: "/P_Bhargav_resume_new.pdf",
   url: "https://bhargavkcy.github.io",
   nav: [
     { label: "Work", href: "/work/" },
