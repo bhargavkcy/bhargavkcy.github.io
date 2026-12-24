@@ -1,0 +1,76 @@
+---
+import Muggu from "../components/Muggu.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CurrentlyBuilding from "../components/CurrentlyBuilding.astro";
+---
+
+<BaseLayout
+  title="Selected work"
+  description="My work in drug discovery, quantum simulation, Myraa and student leadership at NIT Nagpur."
+>
+  <section class="wrap highlights" id="work">
+    <div class="page-heading"><h1>Selected work<span>.</span></h1><Muggu compact /></div>
+    <div class="projects">
+      <section id="platform">
+        <p class="note">Product discovery</p>
+        <h2>Unified Drug Discovery Platform</h2>
+        <p>
+          I interviewed 6+ computational scientists to understand their drug discovery workflows.
+          Some relied on 5–7 different tools to complete a single task.
+        </p>
+        <p>
+          I mapped their workflows, identified friction points caused by tool switching, defined
+          three core requirements, and built two prototypes to explore a unified platform.
+        </p>
+        <p id="decision">
+          The biggest challenge was licensing. Tool providers were reluctant to share data or
+          integrate with external platforms. I presented the cost and timeline implications to the
+          CEO and stakeholders. After evaluating the constraints against funding and business
+          priorities, we collectively decided to halt the project.
+        </p>
+      </section>
+      <section id="fujitsu">
+        <p class="note">Research &amp; team leadership</p>
+        <h2>Fujitsu Quantum Simulator Challenge</h2>
+        <p>
+          I led a three-person team of chemists and engineers exploring quantum computing for drug
+          repurposing.
+        </p>
+        <p>
+          We ran molecular simulations using up to 36 qubits and submitted our work to the Fujitsu
+          Quantum Simulator Challenge.
+        </p>
+        <p>
+          Our focus was practical value: identifying computational bottlenecks in drug research and
+          exploring whether quantum computing could help researchers evaluate existing drugs more
+          efficiently.
+        </p>
+      </section>
+    </div>
+    <CurrentlyBuilding expanded />
+    <Muggu />
+    <section class="campus">
+      <h2>Campus leadership<span>.</span></h2>
+      <div class="campus-grid">
+        <div>
+          <h3>Lead drafter</h3><p>
+            I led the drafting of our student constitution and presented an election framework to
+            three deans at NIT Nagpur. Students voted the year after I graduated.
+          </p>
+        </div>
+        <div>
+          <h3>Community co-founder</h3><p>
+            Our community represented more than 800 Telugu students. We raised about $12,000 for
+            cultural events including Sankranti and Ugadi.
+          </p>
+        </div>
+        <div>
+          <h3>Student mentor</h3><p>
+            I mentored 15 first-year students over two years, advising them on coursework and
+            connecting them with faculty and counsellors when they needed support.
+          </p>
+        </div>
+      </div>
+    </section>
+  </section></BaseLayout
+>

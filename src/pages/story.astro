@@ -1,0 +1,223 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+import CurrentlyBuilding from "../components/CurrentlyBuilding.astro";
+import { siteConfig } from "../config";
+---
+
+<BaseLayout
+  title="My story"
+  description="How mentoring students in Nagpur, working at PwC and joining a quantum AI startup changed how I make decisions."
+>
+  <div class="wrap narrative">
+    <div class="story-heading">
+      <h1 id="story">My story<span>.</span></h1>
+      <div class="reading">
+        <p>
+          These chapters run from 2026 back to 2020. For the full story, start with college and
+          follow the arrows up.
+        </p>
+        <a href="#college">Start with my third year of college <span aria-hidden="true">⤵</span></a>
+      </div>
+    </div>
+
+    <CurrentlyBuilding story>
+      <p>
+        Whenever I tried to keep a journal, I’d sit down to record a single exchange and feel
+        obliged to account for the entire day. Often, all I wanted to remember was the exact way
+        someone had phrased something.
+      </p>
+      <p>
+        That experience led me to a design question. How do you preserve a moment without
+        interrupting it?
+      </p>
+      <p>
+        I’m building Myraa independently to explore that question. A sentence, a photo or a voice
+        note takes only a few seconds to save. Looking back through the year, week by week, leaves
+        room to rediscover things I’d never have thought to search for.
+      </p>
+    </CurrentlyBuilding>
+    <article tabindex="-1" id="quantum">
+      <aside>
+        <span class="art molecule"></span><strong>2026 – Present</strong>Quantum Integrated Machines
+      </aside>
+      <div>
+        <h2>Starting over as an intern<span>.</span></h2>
+        <p>
+          When I left PwC for an internship at Quantum Integrated Machines, I was comfortable
+          investigating security incidents and almost entirely new to quantum computing. I taught
+          myself the fundamentals by reading research papers and implementing the algorithms they
+          described.
+        </p>
+        <p>
+          Alongside the research, I helped launch our education academy. I handled everything from
+          the landing page and payments to questions from the first cohort. That was my introduction
+          to the range of responsibilities a small team can carry.
+        </p>
+        <p>
+          When I joined full-time as a {siteConfig.role}, one of my first assignments was to lead a
+          three-person team of chemists and engineers through the Fujitsu Quantum Simulator
+          Challenge.
+        </p>
+        <h3>What problem were we solving?</h3>
+        <p>
+          We ran molecular simulations of up to 36 qubits. I was initially preoccupied with how
+          closely our results matched established methods. As the project progressed, I became more
+          interested in which decisions those results could inform.
+        </p>
+        <p>
+          The chemists knew which results would be useful. The engineers knew what we could compute.
+          My job was to get us to agree on the problem, narrow the scope and decide what to test
+          first. When I presented our findings, the discussion turned to what happened after the
+          simulation.
+        </p>
+        <h3>From simulation to product discovery</h3>
+        <p>
+          I asked more than six computational scientists, including postdoctoral researchers, to
+          walk me through their work. Some relied on five to seven tools for a single workflow. The
+          points where they moved data between tools became the focus of our research.
+        </p>
+        <p>
+          I defined three core requirements for a Unified Drug Discovery Platform and built two
+          prototypes. Keeping each iteration focused on a specific question helped us move quickly.
+          We needed to decide which steps belonged together and which integrations the first version
+          would require.
+        </p>
+        <p>
+          Once we understood the licensing costs and engineering effort, I suggested we pause
+          development. We reviewed the trade-offs with our CEO and made the decision together.
+        </p>
+        <p>
+          What I found most demanding was carrying the same problem through several very different
+          conversations. Researchers needed to know whether we understood their work. Engineers
+          needed a clear scope. Our CEO needed a recommendation that accounted for the company’s
+          runway. I was responsible for explaining how each decision affected the others.
+        </p>
+        <a class="next" href="#myraa">Next up · Myraa ↑</a>
+      </div>
+    </article>
+    <article tabindex="-1" id="pwc">
+      <aside><span class="art case"></span><strong>2024 – 2026</strong>PwC India</aside>
+      <div>
+        <h2>Learning to advise a client<span>.</span></h2>
+        <p>
+          My first role after graduation was in risk consulting at PwC India. I investigated
+          security alerts and prepared incident reports for clients. With more than 60 alerts to
+          review each day, I had to decide which issues warranted immediate escalation.
+        </p>
+        <p>
+          Writing the reports taught me as much as investigating the incidents. I could explain
+          every step of an investigation and still leave a client unsure how to respond.
+        </p>
+        <blockquote>How serious is it? What do we do next?</blockquote>
+        <p>
+          Those questions changed how I presented my findings. I began with the impact on the
+          client, explained what we knew and made a recommendation. When the evidence was
+          incomplete, I had to be clear about what remained uncertain.
+        </p>
+        <p>
+          After about a year, the work had become familiar. I wanted to understand how a team
+          decides which problems are worth solving in the first place. Leaving PwC for an internship
+          gave me the chance to find out.
+        </p>
+        <a class="next" href="#quantum">Next up · The startup ↑</a>
+      </div>
+    </article>
+    <article tabindex="-1" id="college">
+      <aside><span class="art kite"></span><strong>2020 – 2024</strong>NIT Nagpur</aside>
+      <div>
+        <h2>My first day on campus<span>.</span></h2>
+        <p>
+          I was in my third year at NIT Nagpur when I finally arrived on campus. COVID had kept me
+          at home for the first half of my engineering degree.
+        </p>
+        <p>
+          One of my first responsibilities was mentoring 15 first-year students. I was still finding
+          my own way around campus, which made it easy to remember how much effort it takes to ask a
+          stranger for help. Over the next two years, some of our most important conversations had
+          very little to do with coursework.
+        </p>
+        <h3>Building a community in Nagpur</h3>
+        <p>
+          I co-founded a community representing more than 800 Telugu students. We wanted to
+          celebrate Sankranti and Ugadi with people who missed home and friends who were discovering
+          those traditions for the first time.
+        </p>
+        <p>
+          We raised about $12,000 through sponsorships and student contributions. Securing that
+          support meant learning to negotiate budgets and taking responsibility for how we spent
+          money that other students had entrusted to us.
+        </p>
+        <h3>Who represents the students?</h3>
+        <p>
+          In my final year I led the drafting of our student constitution. I studied how other
+          colleges ran elections and spoke with student bodies at IITs and NITs across India. I
+          presented the draft constitution and election framework to three deans. I also proposed
+          changes to training and placements.
+        </p>
+        <blockquote>I helped shape an election I never got to vote in.</blockquote>
+        <p>
+          The elections took place the year after I graduated. I still take particular satisfaction
+          in that detail. The students who came after us got to use something we’d spent our final
+          year trying to put in place.
+        </p>
+        <a class="next" href="#pwc">Next up · PwC ↑</a>
+      </div>
+    </article>
+  </div></BaseLayout
+>
+<style>
+  .story-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .story-heading h1 {
+    margin: 0;
+  }
+  .reading {
+    max-width: 50%;
+    font-size: 0.95em;
+  }
+  .reading p {
+    margin: 0;
+  }
+  .reading a,
+  .next {
+    display: inline-block;
+    color: var(--blue);
+    margin-top: 0.65em;
+  }
+  .reading a {
+    font:
+      700 1.45em/1.1 Caveat,
+      cursive;
+    rotate: -1.5deg;
+    text-decoration-thickness: 1px;
+  }
+  .reading span {
+    display: inline-block;
+    font: 1.5em/1 sans-serif;
+    vertical-align: middle;
+  }
+  .next {
+    margin-top: 1.7em;
+  }
+  article {
+    scroll-margin-top: 1rem;
+  }
+  article:focus {
+    outline: none;
+  }
+  @media (max-width: 760px) {
+    .story-heading {
+      display: block;
+    }
+    .reading {
+      max-width: none;
+      margin-top: 1rem;
+    }
+  }
+</style>

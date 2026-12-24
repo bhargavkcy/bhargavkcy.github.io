@@ -1,0 +1,132 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Muggu from "../components/Muggu.astro";
+import { getImage } from "astro:assets";
+import sheet from "../assets/interests.png";
+const art = await getImage({ src: sheet, width: 1080, format: "webp", quality: 90 });
+const topics = [
+  [
+    "Cinema",
+    "I love watching a film twice. The second time, I’m usually watching the people in the background.",
+    "Which film would you watch again for one scene?",
+  ],
+  [
+    "Music",
+    "I love slow, atmospheric music that gradually lifts my mood. I’m also drawn to the rhythm of Indian classical music and dance.",
+    "What would you play on a long drive at sunset?",
+  ],
+  [
+    "Philosophy",
+    "I keep coming back to Alan Watts and Jiddu Krishnamurti, especially when I’m thinking about ambition.",
+    "How much of what we want did we choose for ourselves?",
+  ],
+  [
+    "Badminton",
+    "My favourite part of a rally is the moment I spot a pattern in someone’s game. On a good day, I spot it before I lose the point.",
+    "What’s the shot you can always count on?",
+  ],
+  [
+    "Nature",
+    "I’m happiest on a long walk with trees overhead and enough time to take the scenic route home.",
+    "Where do you go when you need a little perspective?",
+  ],
+];
+---
+
+<BaseLayout
+  title="Beyond work"
+  description="Five things I enjoy talking about, from cinema and music to philosophy, badminton and long walks outdoors."
+>
+  <section class="wrap offHours" id="beyond">
+    <div class="page-heading"><h1>Beyond work<span>.</span></h1><Muggu compact /></div>
+    <div class="topics" style={{ "--sheet": 'url("' + art.src + '")' }}>
+      {
+        topics.map(([title, interest, question], i) => (
+          <section>
+            <span
+              aria-hidden="true"
+              class="illustration"
+              style={{ backgroundPosition: ["0 0", "50% 0", "100% 0", "0 100%", "50% 100%"][i] }}
+            />
+            <div>
+              <>
+                <h2>{title}</h2>
+                <p>{interest}</p>
+                <p class="question">{question}</p>
+              </>
+            </div>
+          </section>
+        ))
+      }
+    </div>
+    <Muggu />
+  </section>
+</BaseLayout>
+<style>
+  .topics {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2rem 4%;
+  }
+  .topics section {
+    grid-column: span 2;
+    border-top: 1px solid;
+    padding-top: 1rem;
+  }
+  .illustration {
+    display: block;
+    width: clamp(108px, 11vw, 170px);
+    aspect-ratio: 1;
+    background-image: var(--sheet);
+    background-size: 300% 200%;
+    margin-bottom: 0.75em;
+  }
+  .topics h2 {
+    font-size: clamp(1.8rem, 2.6vw, 2.6rem);
+  }
+  .topics p {
+    margin-top: 0.6em;
+    font-size: clamp(1rem, 1.35vw, 1.25rem);
+    line-height: 1.48;
+  }
+  .question {
+    color: var(--blue);
+    font-weight: 650;
+  }
+  .topics section:nth-child(n + 4) {
+    grid-column: span 3;
+    display: flex;
+    align-items: center;
+    gap: 1.25em;
+  }
+  .topics section:nth-child(n + 4) .illustration {
+    flex: none;
+    width: 29%;
+  }
+  @media (max-width: 950px) {
+    .topics {
+      display: block;
+    }
+    .topics section:nth-child(n) {
+      display: grid;
+      grid-template-columns: 24% 1fr;
+      gap: 5%;
+      align-items: center;
+      padding: 1.4em 0;
+    }
+    .topics section:nth-child(n) .illustration {
+      width: 100%;
+      margin: 0;
+    }
+  }
+  @media (max-width: 540px) {
+    .topics section:nth-child(n) {
+      display: block;
+    }
+    .topics section:nth-child(n) .illustration {
+      float: right;
+      width: 26%;
+      margin: 0 0 0.4em 1em;
+    }
+  }
+</style>

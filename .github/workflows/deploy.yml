@@ -33,7 +33,7 @@ jobs:
       - name: Validate content and types
         run: npm run check
 
-      - name: Build site and search index
+      - name: Build site
         run: npm run build
 
       - name: Upload Pages artifact

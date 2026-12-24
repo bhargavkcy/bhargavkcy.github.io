@@ -1,26 +1,29 @@
+import { siteConfig } from "../config";
 export const resume = {
   education: [
     {
       period: "Jul 2020 – May 2024",
       institution: "National Institute of Technology, Nagpur",
       degree: "Bachelor of Technology, Electrical and Electronics Engineering",
-      details:
-        "Relevant Coursework: Principles of Economics, Psychology, Human Resource Management",
+      details: "I also studied economics, psychology and human resource management.",
     },
   ],
   experience: [
     {
       period: "Jun 2026 – Present",
-      role: "Technical Product & Research Lead",
+      role: siteConfig.role,
       organization: "Quantum Integrated Machines",
       url: "https://qimlabs.com/",
+      summary:
+        "I led a three-person team of chemists and engineers exploring the business case for quantum computing in drug repurposing. We ran molecular simulations of up to 36 qubits and submitted our results to the Fujitsu Quantum Simulator Challenge.",
+      result:
+        "Our findings led to the Unified Drug Discovery Platform project. I led user research, defined the product requirements and built two prototypes.",
+      detailLabel: "Research, interviews and prototypes",
       bullets: [
-        "Assessed 3 quantum computing and AI opportunities in life sciences on user need, market size, and technical feasibility; advanced 1 to validation through expert interviews and industry outreach.",
-        "Unified Drug Discovery Platform: Interviewed 10+ computational scientists across academia and industry to map drug discovery workflows and pain points; defined 3 core product requirements for a platform consolidating 5–7 fragmented tools.",
-        "Ran competitive analysis and built 2 UI prototypes; after a licensing and integration review, recommended pausing the platform to executive stakeholders, saving an estimated 6 weeks of engineering effort.",
-        "Fujitsu Quantum Simulator Challenge: Led a 3-person cross-functional team of chemists and engineers running 36-qubit molecular simulations; mapped the drug discovery and repurposing pipeline to locate computational bottlenecks.",
-        "Implemented 3 hybrid quantum-classical algorithms, including VQE and SQD, across 5+ molecules; benchmarked accuracy and performance against classical methods (DMRG, CCSD(T), DFT).",
-        "Presented findings to technical and leadership stakeholders, refocusing company work on drug discovery and launching the unified platform project.",
+        "Evaluated three quantum computing and AI applications in life sciences against user needs, market size and technical feasibility. Selected one for further research with industry and academic experts.",
+        "Interviewed more than six computational scientists. Some needed five to seven tools for a single task. I mapped their workflows and identified three core requirements for a unified platform.",
+        "Compared competing products and presented a SWOT analysis to our CEO. Given the licensing barriers, integration costs and competing priorities, I suggested stopping development. The team agreed, saving an estimated six weeks of engineering time.",
+        "Implemented three hybrid quantum-classical algorithms, including VQE and SQD, across at least five molecules. Benchmarked speed and accuracy against DMRG, CCSD(T) and DFT.",
       ],
     },
     {
@@ -28,19 +31,28 @@ export const resume = {
       role: "Intern",
       organization: "Quantum Integrated Machines",
       url: "https://qimlabs.com/",
+      summary:
+        "I contributed to research projects combining AI and quantum computing while helping launch the company’s education academy.",
+      result:
+        "For the first cohort, I managed marketing, the landing page, payments and student support.",
+      detailLabel: "Technical and design work",
       bullets: [
-        "Implemented quantum algorithms and hybrid AI-quantum workflows in team projects, including FMO-VQE and classical shadow tomography.",
-        "Helped launch the company’s education academy and its first cohort, owning marketing, the landing page, payments, and customer support.",
-        "Contributed to company positioning and brand identity in partnership with the design team.",
+        "Implemented FMO-VQE and classical shadow tomography as part of the research team.",
+        "Collaborated with the design team on the company’s positioning and visual identity.",
       ],
     },
     {
       period: "Oct 2024 – Jan 2026",
       role: "Associate – Risk Consulting",
       organization: "PwC India",
+      summary:
+        "I investigated more than 60 security alerts a day across a client environment with over 20 critical systems.",
+      result:
+        "Our team reduced both incident response and resolution times by 30%, met 99% of service targets and maintained continuous monitoring.",
+      detailLabel: "Tools and client reports",
       bullets: [
-        "Triaged 60+ security alerts daily in a 24x7 Security Operations Center (SOC) using SIEM and SOAR tools (Chronicle, ArcSight), improving incident response time by 30% with 99% SLA adherence.",
-        "Performed log analysis across 20+ critical client assets and wrote client-facing remediation reports, reducing resolution time by 30% and maintaining 100% monitoring continuity.",
+        "Triaged alerts and analysed security logs in Chronicle and ArcSight as part of a 24/7 security operations team.",
+        "Prepared client reports outlining the impact of each incident and the steps required to resolve it.",
       ],
     },
   ],
@@ -50,17 +62,17 @@ export const resume = {
       role: "Lead Drafter",
       organization: "Student Governance Reform Initiative, NIT Nagpur",
       bullets: [
-        "Authored a 20+ page Student Constitution and Election Commission framework, presented to 3 college deans as the foundation for campus-wide governance reform.",
-        "Translated stakeholder interviews into policy recommendations, proposing 3 new council roles to strengthen accountability for a 3,500+ student body.",
+        "I led the drafting of the student constitution and election commission framework. I presented the proposal, which ran to more than 20 pages, to three deans.",
+        "Following consultations with student representatives, I proposed three new council roles to improve representation for over 3,500 students.",
       ],
     },
     {
       period: "Aug 2023 – May 2024",
       role: "Co-Founder",
-      organization: "VNIT_TSS Committee, NIT Nagpur",
+      organization: "Telugu student community (VNIT_TSS), NIT Nagpur",
       bullets: [
-        "Co-founded and scaled a cultural body representing 800+ Telugu students, driving inclusive participation across campus life.",
-        "Directed 3 large-scale cultural events, including Sankranti and Ugadi, on a self-funded budget, drawing 1,200+ attendees per event.",
+        "I co-founded a cultural community representing more than 800 Telugu students. We raised approximately $12,000 through student contributions and sponsorships.",
+        "I directed three major events, including Sankranti and Ugadi, each attended by more than 1,200 people.",
       ],
     },
     {
@@ -68,8 +80,8 @@ export const resume = {
       role: "Student Mentor",
       organization: "NIT Nagpur",
       bullets: [
-        "Mentored 15 first-year students over 2 years under the Student Mentorship Program, guiding academic performance, wellbeing, and campus integration.",
-        "Escalated sensitive wellbeing cases, including mental health crises, to faculty and counselors for timely intervention.",
+        "I mentored 15 first-year students over two years through NIT Nagpur’s Student Mentorship Program.",
+        "I advised students on academic planning and personal concerns, involving faculty and counsellors when appropriate.",
       ],
     },
   ],
@@ -105,8 +117,5 @@ export const resume = {
       ],
     },
   ],
-  interests: [
-    "Volunteering: Prayaas, NIT Nagpur’s social service club",
-    "Interests: World cinema and cross-cultural storytelling; Indian classical music and dance",
-  ],
+  volunteering: "I volunteered with Prayaas, the social service club at NIT Nagpur.",
 } as const;

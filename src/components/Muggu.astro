@@ -1,0 +1,72 @@
+---
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+const centres = compact ? [50, 110, 170] : [20, 80, 140, 200, 260, 320, 380];
+---
+
+<div class:list={["muggu", { compact }]} aria-hidden="true">
+  <svg viewBox={compact ? "24 0 172 48" : "0 0 400 48"} fill="none">
+    {
+      centres.map((x, index) => (
+        <g transform={`translate(${x} 24)`}>
+          {[0, 90, 180, 270].map((angle) => (
+            <g transform={`rotate(${angle})`}>
+              <path
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                d="M-7 0 L4 -11 C12 -19 -12 -19 -4 -11 L7 0"
+              />
+              <circle cy="-12" r="1.2" fill="currentColor" />
+            </g>
+          ))}
+          <circle r="1.9" fill="currentColor" />
+          {index < centres.length - 1 && (
+            <path
+              stroke="currentColor"
+              stroke-width="1.8"
+              d="M16 0 Q23 -10 30 0 T44 0 Q37 -10 30 0 T16 0Z"
+            />
+          )}
+        </g>
+      ))
+    }
+  </svg>
+</div>
+<style>
+  .muggu {
+    display: flex;
+    gap: 1.3rem;
+    align-items: center;
+    color: var(--red);
+    margin: clamp(1.5rem, 3vw, 3rem) 0;
+  }
+  svg {
+    width: min(55%, 380px);
+    display: block;
+  }
+  .muggu:not(.compact)::before,
+  .muggu:not(.compact)::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: currentColor;
+    opacity: 0.55;
+  }
+  .compact {
+    margin: 0;
+  }
+  .compact svg {
+    width: clamp(84px, 14vw, 200px);
+  }
+  @media (max-width: 600px) {
+    svg {
+      width: 78%;
+    }
+    .muggu {
+      gap: 0.5rem;
+    }
+  }
+</style>

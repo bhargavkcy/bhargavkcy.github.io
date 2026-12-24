@@ -1,0 +1,124 @@
+---
+import Muggu from "../components/Muggu.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteConfig } from "../config";
+import { resume } from "../data/resume";
+---
+
+<BaseLayout
+  title="Experience"
+  description="My roles at Quantum Integrated Machines and PwC India, campus leadership, education and skills."
+>
+  <section class="wrap work" id="experience">
+    <div class="page-heading"><h1>Experience<span>.</span></h1><Muggu compact /></div>
+    <nav class="section-links" aria-label="Experience sections">
+      <a href="#career">Professional experience</a><a href="#leadership">Campus leadership</a><a
+        href="#education">Education</a
+      ><a href="#skills">Skills</a>
+    </nav>
+    <section id="career">
+      <h2>Professional experience</h2>
+      {
+        resume.experience.map((job) => (
+          <div class="job">
+            <div>
+              <>
+                <h3>{job.role}</h3>
+                <p>{"url" in job ? <a href={job.url}>{job.organization}</a> : job.organization}</p>
+                <small>{job.period}</small>
+              </>
+            </div>
+            <div>
+              <>
+                <p>{job.summary}</p>
+                <p>{job.result}</p>
+              </>
+              <details>
+                <>
+                  <summary>{job.detailLabel}</summary>
+                  <ul>
+                    {job.bullets.map((line) => (
+                      <li>{line}</li>
+                    ))}
+                  </ul>
+                </>
+              </details>
+            </div>
+          </div>
+        ))
+      }
+    </section>
+    <section id="leadership">
+      <h2>Campus leadership</h2>
+      {
+        resume.leadership.map((item) => (
+          <div class="job">
+            <div>
+              <>
+                <h3>{item.role}</h3>
+                <p>{item.organization}</p>
+                <small>{item.period}</small>
+              </>
+            </div>
+            <div>
+              {item.bullets.map((line) => (
+                <p>{line}</p>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </section>
+    <div id="education">
+      <h2>Education</h2>{
+        resume.education.map((item) => (
+          <div>
+            <>
+              <strong>{item.degree}</strong>
+              <>
+                <p>
+                  {item.institution} · {item.period}
+                </p>
+                <p>{item.details}</p>
+                <p>{resume.volunteering}</p>
+              </>
+            </>
+          </div>
+        ))
+      }
+    </div>
+    <section id="skills">
+      <h2>Skills &amp; tools</h2>{
+        resume.skills.map((skill) => (
+          <p>
+            <strong>{skill.group}</strong> · {skill.items.join(", ")}
+          </p>
+        ))
+      }
+    </section>
+    <div class="actions">
+      <a class="button" href={siteConfig.resume} target="_blank" rel="noopener">View résumé ↗</a><a
+        href={"mailto:" + siteConfig.email}>{siteConfig.email}</a
+      >
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .job li + li {
+    margin-top: 0.7em;
+  }
+  .job ul {
+    padding-left: 1.15em;
+    margin-top: 0.6em;
+  }
+  #skills {
+    border-top: 1px solid;
+  }
+  #skills h2 {
+    margin-top: 1em;
+  }
+  #skills p,
+  #education p {
+    margin-top: 0.55em;
+  }
+</style>

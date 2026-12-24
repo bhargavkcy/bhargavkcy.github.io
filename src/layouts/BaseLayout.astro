@@ -1,10 +1,15 @@
 ---
-import "@fontsource-variable/inter";
+import "@fontsource-variable/fraunces/full.css";
+import "@fontsource-variable/dm-sans";
+import "@fontsource/caveat/latin-700.css";
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
-import Icon from "../components/Icon.astro";
 import { siteConfig } from "../config";
+
+import { getImage } from "astro:assets";
+import cover from "../assets/cover-art.png";
+const art = await getImage({ src: cover, format: "webp", quality: 94 });
 
 interface Props {
   title?: string;
@@ -28,15 +33,14 @@ const socialImage = new URL(image, siteConfig.url);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" style={{ "--artwork": 'url("' + art.src + '")' }}>
   <head>
     <meta charset="UTF-8" />
+    <base target="_blank" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
-    <!-- Single tag, kept in sync with the theme toggle by the script below.
-         Media-query variants would follow the OS instead of the user's choice. -->
-    <meta name="theme-color" content="#faf9f7" data-theme-color />
+    <meta name="theme-color" content="#fff0d7" />
     {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteConfig.name} />
@@ -46,135 +50,22 @@ const socialImage = new URL(image, siteConfig.url);
     <meta property="og:image" content={socialImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${siteConfig.name} — ${siteConfig.role}`} />
+    <meta property="og:image:alt" content={siteConfig.name} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
-    <meta name="twitter:image:alt" content={`${siteConfig.name} — ${siteConfig.role}`} />
+    <meta name="twitter:image:alt" content={siteConfig.name} />
     {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{pageTitle}</title>
-    <script is:inline>
-      (() => {
-        // localStorage throws in some privacy modes; the theme must still apply.
-        let saved = null;
-        try {
-          saved = localStorage.getItem("theme");
-        } catch {}
-        const dark =
-          saved === "dark" || (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
-        document.documentElement.dataset.theme = dark ? "dark" : "light";
-        document
-          .querySelector("[data-theme-color]")
-          ?.setAttribute("content", dark ? "#141414" : "#faf9f7");
-      })();
-    </script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
     <Header />
     <main id="main-content">
       <slot />
     </main>
     <Footer />
-    <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">
-      <Icon name="arrow" size={19} />
-    </button>
-
-    <script>
-      const root = document.documentElement;
-      const themeToggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
-      const mobileToggle = document.querySelector<HTMLButtonElement>("[data-mobile-toggle]");
-      const navLinks = document.querySelector<HTMLElement>("[data-nav-links]");
-      const progress = document.querySelector<HTMLElement>("[data-scroll-progress]");
-      const backToTop = document.querySelector<HTMLButtonElement>("[data-back-to-top]");
-
-      const updateThemeLabel = () => {
-        themeToggle?.setAttribute(
-          "aria-label",
-          root.dataset.theme === "dark" ? "Switch to light theme" : "Switch to dark theme",
-        );
-      };
-      updateThemeLabel();
-
-      themeToggle?.addEventListener("click", () => {
-        const next = root.dataset.theme === "dark" ? "light" : "dark";
-        root.dataset.theme = next;
-        try {
-          localStorage.setItem("theme", next);
-        } catch {
-          /* Private mode: the theme still applies for this page view. */
-        }
-        document
-          .querySelector("[data-theme-color]")
-          ?.setAttribute("content", next === "dark" ? "#141414" : "#faf9f7");
-        updateThemeLabel();
-      });
-
-      mobileToggle?.addEventListener("click", () => {
-        const open = mobileToggle.getAttribute("aria-expanded") === "true";
-        mobileToggle.setAttribute("aria-expanded", String(!open));
-        navLinks?.classList.toggle("open", !open);
-      });
-
-      // Reading scrollHeight forces a synchronous layout of the whole document,
-      // which is expensive on long posts. It also cannot change while the page
-      // is scrolling, so measure it once and refresh only when it really could
-      // differ: on resize, and once webfonts have settled the line breaks.
-      let scrollable = 0;
-      const measure = () => {
-        scrollable = document.documentElement.scrollHeight - innerHeight;
-      };
-
-      let queued = false;
-      const paintScroll = () => {
-        queued = false;
-        const ratio = scrollable > 0 ? scrollY / scrollable : 0;
-        if (progress) progress.style.transform = `scaleX(${ratio})`;
-        backToTop?.classList.toggle("visible", scrollY > 500);
-      };
-
-      // Scroll can fire more than once per frame, and only the last value is
-      // ever seen, so coalesce into a single frame-aligned update.
-      const onScroll = () => {
-        if (queued) return;
-        queued = true;
-        requestAnimationFrame(paintScroll);
-      };
-
-      measure();
-      paintScroll();
-      addEventListener("scroll", onScroll, { passive: true });
-      addEventListener(
-        "resize",
-        () => {
-          measure();
-          onScroll();
-        },
-        { passive: true },
-      );
-      document.fonts?.ready.then(() => {
-        measure();
-        onScroll();
-      });
-
-      backToTop?.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
-
-      addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
-          navLinks?.classList.remove("open");
-          mobileToggle?.setAttribute("aria-expanded", "false");
-        }
-      });
-
-      navLinks?.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          navLinks.classList.remove("open");
-          mobileToggle?.setAttribute("aria-expanded", "false");
-        });
-      });
-    </script>
   </body>
 </html>

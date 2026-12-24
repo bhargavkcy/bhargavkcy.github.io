@@ -2,16 +2,19 @@ export const siteConfig = {
   name: "Bhargav Krishna",
   givenName: "Bhargav",
   familyName: "Krishna",
-  role: "Technical Product & Research Lead",
+  role: "Quantum AI Application Engineer",
   // Used for search results and link previews.
   description:
-    "Resume of Bhargav Krishna, Technical Product & Research Lead at Quantum Integrated Machines: product discovery, user research, and hybrid quantum-classical algorithms for drug discovery.",
+    "I’m Bhargav Krishna. I moved from risk consulting at PwC to a quantum AI startup, where I’ve led a research team, interviewed customers and built product prototypes.",
   email: "cbky2603@gmail.com",
   github: "https://github.com/bhargavkcy",
   linkedin: "https://www.linkedin.com/in/bhargavkcy/",
   resume: "/P_Bhargav_resume_new.pdf",
   url: "https://bhargavkcy.github.io",
-  nav: [{ label: "Resume", href: "/" }],
+  nav: [
+    { label: "Work", href: "/work/" },
+    { label: "Experience", href: "/experience/" },
+    { label: "My story", href: "/story/" },
+    { label: "Beyond work", href: "/beyond/" },
+  ],
 } as const;
-
-export type NavItem = (typeof siteConfig.nav)[number];

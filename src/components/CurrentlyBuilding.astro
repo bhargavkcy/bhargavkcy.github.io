@@ -1,0 +1,149 @@
+---
+interface Props {
+  expanded?: boolean;
+  story?: boolean;
+}
+const { expanded = false, story = false } = Astro.props;
+---
+
+<section id={story ? "myraa" : "myra"} class:list={["myra", { story }]} aria-labelledby="building">
+  <div class="mark">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 36 34"
+      width="29"
+      height="27"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient
+          id="myraa-heart-major"
+          x1="4"
+          y1="2"
+          x2="22"
+          y2="32"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stop-color="#ec4880"></stop>
+          <stop offset="52%" stop-color="#f37b8c"></stop>
+          <stop offset="100%" stop-color="#f7a48a"></stop>
+        </linearGradient>
+        <linearGradient
+          id="myraa-heart-minor"
+          x1="33"
+          y1="7"
+          x2="17"
+          y2="31"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stop-color="#7f9ff0"></stop>
+          <stop offset="48%" stop-color="#d98ec4"></stop>
+          <stop offset="100%" stop-color="#f48b9c"></stop>
+        </linearGradient>
+        <linearGradient
+          id="myraa-heart-sheen"
+          x1="7"
+          y1="4"
+          x2="16"
+          y2="16"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.48"></stop>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+        </linearGradient>
+      </defs>
+      <path
+        d="M18.2 31.4C18.2 31.4 3.4 22.8 2.6 12.6C2.1 6.2 6.8 2.1 12.2 2.4C16.9 2.7 19.7 6.3 20.1 10.7C18.2 13.8 17.5 18.6 18.2 31.4Z"
+        fill="url(#myraa-heart-major)"></path>
+      <path
+        d="M18.2 31.4C18.2 31.4 31.6 23.6 33.1 15.4C34.2 9.4 29.8 6.4 25.1 7.1C21.2 7.7 19.2 10.6 18.7 12.6C17.8 16.4 17.8 22.8 18.2 31.4Z"
+        fill="url(#myraa-heart-minor)"
+        fill-opacity="0.92"></path>
+      <path
+        d="M6.4 11.4C6.1 7.6 8.8 5.2 12.1 5.4C14.1 5.5 15.6 6.7 16.4 8.3"
+        stroke="url(#myraa-heart-sheen)"
+        stroke-width="1.6"
+        stroke-linecap="round"></path>
+    </svg>
+  </div>
+  <div>
+    <h2 class="note" id="building">Currently Building</h2>
+    <h3>Myraa</h3>
+    {
+      story ? (
+        <slot />
+      ) : expanded ? (
+        <>
+          <p>
+            I’m building Myraa independently around a simple idea: the little things we forget are
+            often the ones we most want to remember.
+          </p>
+          <p>A kind message. Someone’s name from a trip. A voice we’d love to hear again.</p>
+          <p>
+            Myraa brings your sentences, screenshots, photos and voice recordings together in one
+            place.
+          </p>
+          <p>
+            Browse all 52 weeks of your year or search by emotion, person or keyword when you
+            remember the feeling but not the date.
+          </p>
+        </>
+      ) : (
+        <p>
+          Keep the small things. One line, a photo, or a voice note. No pages, streaks, or audience.
+        </p>
+      )
+    }
+  </div>
+</section>
+<style>
+  .story {
+    align-items: start;
+    scroll-margin-top: 1rem;
+  }
+  .story :global(p) {
+    max-width: 58ch;
+    margin-top: 0.85em;
+  }
+  .story .mark {
+    margin-top: 1em;
+  }
+  @media (max-width: 760px) {
+    .story .mark {
+      margin-top: 0;
+    }
+  }
+  .mark {
+    width: 17%;
+    flex: none;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(155deg, #e6eefc, #ffe9e4, #fff8ea);
+    border-radius: 23%;
+    rotate: -5deg;
+  }
+  .mark svg {
+    width: 76%;
+    height: auto;
+  }
+  .myra h2.note {
+    font:
+      700 1.55em/1.08 Caveat,
+      cursive;
+    letter-spacing: normal;
+    margin: 0 0 0.4em;
+  }
+  .myra h3 {
+    margin: 0;
+    font-size: clamp(2.6rem, 4vw, 62px);
+  }
+  @media (max-width: 760px) {
+    .mark {
+      float: right;
+      width: 22%;
+      margin-left: 0.5em;
+    }
+  }
+</style>

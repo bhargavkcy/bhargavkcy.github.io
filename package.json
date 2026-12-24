@@ -9,6 +9,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "test": "node --test tests/membrane.test.mjs",
     "social-card": "node scripts/social-card.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -17,7 +18,9 @@
   "dependencies": {
     "@astrojs/check": "^0.9.6",
     "@astrojs/sitemap": "^3.6.0",
-    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource/caveat": "^5.3.1",
     "astro": "^6.3.1",
     "typescript": "^5.9.3"
   },

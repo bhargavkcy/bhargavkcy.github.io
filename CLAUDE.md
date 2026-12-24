@@ -1,11 +1,12 @@
 # Resume site — bhargavkcy.github.io
 
-Astro static site: a single-page resume for Bhargav Krishna.
+Astro static portfolio for Bhargav Krishna.
 
 ## Stack
 
 - Astro 6 (`output: "static"`), TypeScript, no UI framework
-- One page, `src/pages/index.astro`; `/resume/` and `/cv/` redirect to `/`
+- Pages for Home, Work, Experience, My Story and Beyond Work
+- `/resume/` and `/cv/` redirect to `/`
 - Deploys to GitHub Pages via GitHub Actions on push to `main`
 
 ## Commands
@@ -15,14 +16,17 @@ npm run dev       # localhost:4321
 npm run build     # static build -> dist/
 npm run preview   # serve the production build
 npm run validate  # format:check + astro check + build
+npm test          # checks the drum maths
 ```
 
 ## Where things live
 
+- `DESIGN.md` — the design brief: concept, palette, type, behaviour. Read before restyling
+- `src/scripts/membrane.ts` and `src/scripts/drum.ts` — physics and animation for the footer pattern
 - `src/data/resume.ts` — all resume content (experience, education, skills)
 - `src/config.ts` — name, role, contact links, resume PDF path, nav
 - `public/P_Bhargav_resume_new.pdf` — the PDF behind "View resume" / "Download"
-- `src/assets/bhargav-profile.png` — profile photo (Astro converts it to WebP)
+- `src/assets/cover-art.png` and `src/assets/interests.png` — portfolio illustrations
 
 ## Gotchas
 

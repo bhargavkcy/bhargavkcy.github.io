@@ -1,28 +1,137 @@
 ---
-import { siteConfig } from "../config";
-import Icon from "./Icon.astro";
-const year = new Date().getFullYear();
+import { siteConfig as site } from "../config";
 ---
 
-<footer class="site-footer" data-pagefind-ignore>
-  <div class="container footer-inner">
-    <p>
-      © {year}
-      {siteConfig.name}. Inspired by
-      <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="noreferrer">
-        al-folio
-      </a>
-      and built with <a href="https://astro.build" target="_blank" rel="noreferrer">Astro</a>.
-    </p>
-    <div class="footer-actions">
-      <div class="footer-links" aria-label="Social links">
-        <a href={siteConfig.github} target="_blank" rel="noreferrer" aria-label="GitHub">
-          <Icon name="github" />
-        </a>
-        <a href={siteConfig.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-          <Icon name="linkedin" />
-        </a>
-      </div>
+<footer data-drum>
+  <div class="wrap">
+    <div class="contact">
+      <h2>Let’s talk<span>.</span></h2>
+      <p>
+        I’m always open to a conversation about an idea you’re exploring, a decision you’re weighing
+        or a problem you’re still trying to define.
+      </p>
+      <a class="email" href={"mailto:" + site.email}>{site.email} ↗</a>
     </div>
+    <div class="drum">
+      <button data-strike aria-label="Click here to change the pattern"
+        ><span class="hint" aria-hidden="true">Click here <span>⤷</span></span>
+        <canvas width="400" height="400" aria-hidden="true"></canvas>
+      </button><button class="note" data-toggle hidden>Pause animation</button>
+    </div>
+    <nav aria-label="Contact">
+      <a href={site.linkedin}>LinkedIn ↗</a>
+      <a href={site.github}>GitHub ↗</a>
+      <a href={site.resume}>View résumé ↗</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
   </div>
 </footer>
+<script>
+  import "../scripts/drum";
+</script>
+<style>
+  footer {
+    background: var(--blue);
+    color: var(--paper);
+    margin-top: clamp(2rem, 5vw, 5rem);
+  }
+  .wrap {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    align-items: center;
+    gap: 2em 6%;
+    padding: clamp(2rem, 4vw, 4rem) 4% 2rem;
+  }
+  h2 {
+    font-size: clamp(3.2rem, 8vw, 8rem);
+  }
+  h2 span,
+  a:hover,
+  button.note:hover {
+    color: #ffda73;
+  }
+  .email {
+    display: inline-block;
+    margin-top: 1em;
+    font-size: clamp(1.1rem, 2.4vw, 2.3rem);
+    letter-spacing: -0.04em;
+  }
+  .drum {
+    width: min(100%, 410px);
+    justify-self: center;
+    text-align: center;
+  }
+  button {
+    width: 100%;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+  [data-strike] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .hint {
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    white-space: nowrap;
+    color: #ffda73;
+    font:
+      700 clamp(1.3rem, 2vw, 2rem)/1 Caveat,
+      cursive;
+    rotate: -9deg;
+  }
+  .hint span {
+    font: 1.5em/1 sans-serif;
+    rotate: -12deg;
+  }
+  [data-strike]:hover .hint {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  canvas {
+    display: block;
+    width: 68%;
+    min-width: 0;
+    height: auto;
+  }
+  button[hidden] {
+    display: none;
+  }
+  .note {
+    min-height: 44px;
+    color: var(--paper);
+    font-size: 1.2em;
+    margin: 0.5em 0 0;
+  }
+  nav {
+    grid-column: 1/-1;
+    border-top: 1px solid;
+    padding-top: 1.5em;
+    gap: 1em 2em;
+    font-size: 0.9em;
+  }
+  nav a:last-child {
+    margin-left: auto;
+  }
+  @media (max-width: 760px) {
+    .wrap {
+      grid-template-columns: 1fr;
+      padding-inline: 0;
+    }
+    .drum {
+      width: min(100%, 300px);
+    }
+    nav {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: space-between;
+    }
+    nav a:last-child {
+      margin: 0;
+    }
+  }
+</style>
