@@ -24,7 +24,15 @@ import { resume } from "../data/resume";
             <div>
               <>
                 <h3>{job.role}</h3>
-                <p>{"url" in job ? <a href={job.url}>{job.organization}</a> : job.organization}</p>
+                <p>
+                  {"url" in job ? (
+                    <a href={job.url} target="_blank" rel="noopener">
+                      {job.organization}
+                    </a>
+                  ) : (
+                    job.organization
+                  )}
+                </p>
                 <small>{job.period}</small>
               </>
             </div>
