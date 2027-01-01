@@ -14,7 +14,7 @@ const art = await getImage({ src: cover, format: "webp", quality: 94 });
 interface Props {
   title?: string;
   description?: string;
-  image?: string;
+
   /** For pages with no real URL of their own, such as the 404 page. */
   noindex?: boolean;
 }
@@ -24,12 +24,12 @@ interface Props {
 const {
   title,
   description = siteConfig.description,
-  image = "/social-card.png",
+
   noindex = false,
 } = Astro.props;
-const pageTitle = title ? `${title} | ${siteConfig.name}` : `${siteConfig.name}`;
+const pageTitle = title ? `${title} | ${siteConfig.name}` : siteConfig.name;
 const canonical = new URL(Astro.url.pathname, siteConfig.url);
-const socialImage = new URL(image, siteConfig.url);
+const socialImage = new URL("/social-card.png", siteConfig.url);
 ---
 
 <!doctype html>

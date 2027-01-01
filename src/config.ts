@@ -1,7 +1,6 @@
 export const siteConfig = {
   name: "Bhargav Krishna",
-  givenName: "Bhargav",
-  familyName: "Krishna",
+
   role: "Quantum AI Application Engineer",
   // Used for search results and link previews.
   description:
