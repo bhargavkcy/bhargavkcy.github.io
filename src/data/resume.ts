@@ -68,7 +68,7 @@ export const resume = {
       ],
     },
     {
-      period: "2023 – May 2024",
+      period: "2022 – May 2024",
       role: "Co-Founder",
       organization: "Telugu student community (VNIT_TSS), NIT Nagpur",
       bullets: [
