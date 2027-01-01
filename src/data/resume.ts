@@ -13,16 +13,14 @@ export const resume = {
       period: "Jun 2026 – Present",
       role: siteConfig.role,
       organization: "Quantum Integrated Machines",
-      url: "https://qimlabs.com/",
       summary:
         "I led a three-person team (a chemist, an engineer and me) exploring the business case for quantum computing in drug repurposing. We simulated molecules using up to 36 qubits and submitted our results to the Fujitsu Quantum Simulator Challenge.",
       result:
-        "Our findings led to the Unified Drug Discovery Platform project. I led user research, defined the product requirements and built two prototypes.",
-      detailLabel: "Research, interviews and prototypes",
+        "Our findings led to the Unified Drug Discovery Platform project. I led user research, defined the product requirements and built a rapid prototype.",
       bullets: [
         "Evaluated four quantum computing and AI applications in life sciences against user needs, market size and technical feasibility. Selected one for further research with industry and academic experts.",
-        "Interviewed five or six computational scientists. Some needed five to seven tools for a single task. I mapped their workflows and identified three core requirements for a unified platform.",
-        "Compared competing products and presented a SWOT analysis to our CEO. Given the licensing barriers and integration costs, I suggested stopping development. The team agreed, saving an estimated six weeks of engineering time.",
+        "Interviewed 5+ computational scientists. Some needed five to seven tools for a single task. I mapped their workflows and identified three core requirements for a unified platform.",
+        "Compared competing products and presented a SWOT analysis to our CEO. Given the licensing barriers and integration costs, I recommended stopping development. The team agreed, saving an estimated six weeks of engineering time.",
         "Implemented three hybrid quantum-classical algorithms, including VQE and SQD, across at least five molecules. Benchmarked speed and accuracy against DMRG, CCSD(T) and DFT.",
       ],
     },
@@ -30,12 +28,10 @@ export const resume = {
       period: "Mar 2026 – May 2026",
       role: "Intern",
       organization: "Quantum Integrated Machines",
-      url: "https://qimlabs.com/",
       summary:
         "I contributed to research projects combining AI and quantum computing while helping launch the company’s education academy.",
       result:
         "I managed marketing, the landing page, payments and student support. Between 40 and 50 people joined our first webinar. When the cohort didn’t go ahead, I called each student and handled the refunds.",
-      detailLabel: "Technical and design work",
       bullets: [
         "Implemented FMO-VQE and classical shadow tomography as part of the research team.",
         "Collaborated with the design team on the company’s positioning and visual identity.",
@@ -49,7 +45,6 @@ export const resume = {
         "I triaged more than 60 security alerts a day across a client environment with over 20 critical systems.",
       result:
         "Our team reduced both incident response and resolution times by 30%, met 99% of service targets and maintained continuous monitoring.",
-      detailLabel: "Tools and client reports",
       bullets: [
         "Triaged alerts and analysed security logs in Chronicle and ArcSight as part of a 24/7 security operations team.",
         "Prepared client reports outlining the impact of each incident and the steps required to resolve it.",
@@ -81,7 +76,7 @@ export const resume = {
       role: "Student Mentor",
       organization: "NIT Nagpur",
       bullets: [
-        "I mentored 15 first-year students over two years through NIT Nagpur’s Student Mentorship Program.",
+        "I mentored 15 first-year students across two academic years through NIT Nagpur’s Student Mentorship Program.",
         "I advised students on academic planning and personal concerns, involving faculty and counsellors when appropriate.",
       ],
     },

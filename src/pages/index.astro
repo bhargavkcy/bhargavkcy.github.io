@@ -7,7 +7,7 @@ import { siteConfig } from "../config";
 const results = [
   [
     "6 weeks",
-    "of engineering saved, by my estimate, when I suggested stopping a product I’d helped prototype.",
+    "of engineering saved, by my estimate, when I recommended stopping a product I’d prototyped.",
     "/work/#platform",
     "The drug discovery platform",
   ],
@@ -33,17 +33,16 @@ const results = [
         <h1>Hi, I’m<br />Bhargav<span>.</span></h1>
         <p class="role">{siteConfig.role}</p>
         <p>
-          I work where quantum computing meets drug discovery. I talk to scientists, turn what I
-          hear into prototypes and help decide what’s worth building.
+          I bridge Quantum AI and business outcomes, translating stakeholder needs into prototypes
+          that prove what’s worth building.
         </p>
         <p>
-          Before this, I was in risk consulting at PwC. I joined a quantum startup as an intern,
-          taught myself the field from research papers, and three months later I was leading a team.
+          Ex-PwC Risk Consulting.<br />Give me a hard problem and real constraints. I’ll find the
+          way forward and ship the solution.
         </p>
-        <div class="actions">
-          <a class="button" href="/work/">See my work →</a>
-          <a href="/story/">Read my story →</a>
-        </div>
+        <p>
+          <a href="/story/">Read my story</a> & <a href="/work/">see my work →</a>
+        </p>
       </div>
       <div
         class="art portrait"
@@ -76,11 +75,10 @@ const results = [
     quantum: "/story/#quantum",
     work: "/work/",
     decision: "/work/#decision",
-    experience: "/experience/",
-    leadership: "/experience/#leadership",
-    education: "/experience/#education",
-    skills: "/experience/#skills",
-    beyond: "/beyond/",
+    experience: "/resume/",
+    leadership: "/work/#campus",
+    education: "/resume/",
+    skills: "/resume/",
   };
   function redirectOldSection() {
     const hash = location.hash.slice(1);

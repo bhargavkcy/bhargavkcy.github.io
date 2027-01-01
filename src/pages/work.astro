@@ -1,7 +1,6 @@
 ---
 import Muggu from "../components/Muggu.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import CurrentlyBuilding from "../components/CurrentlyBuilding.astro";
 ---
 
 <BaseLayout
@@ -15,7 +14,7 @@ import CurrentlyBuilding from "../components/CurrentlyBuilding.astro";
         class="figure blue"
         viewBox="0 0 480 380"
         role="img"
-        aria-label="Diagram. Scientists moved between five to seven separate tools. Our prototype brought two or three of them into one place."
+        aria-label="Diagram. Some scientists moved between five to seven separate tools. Our prototype brought two or three of them into one place."
       >
         <text x="34" y="52">5–7 tools</text>
         <path
@@ -43,20 +42,23 @@ import CurrentlyBuilding from "../components/CurrentlyBuilding.astro";
         <p class="note">Product discovery</p>
         <h2>Unified Drug Discovery Platform</h2>
         <p>
-          I interviewed five or six computational scientists. They all had the same problem: too
-          much switching between tools. Some used five to seven for a single task.
-        </p>
-        <p>
-          I defined three core requirements, and we prototyped one platform. Our first version
-          combined six tools and felt crowded, so we cut it to two or three.
+          Interviewed 5+ computational scientists and found heavy context-switching, with some using
+          5–7 tools per task. Defined three core requirements and built a rapid prototype—starting
+          with six integrated tools before cutting scope to the 2–3 that actually mattered.
         </p>
         <p id="decision">
-          Then tool companies didn’t want to share data or integrate. I suggested stopping. A
-          co-founder and I took our CEO through the cost, time and risk, and we agreed.
+          When third-party vendors blocked data sharing and integrations, I flagged the risk early
+          and recommended stopping. Partnered with a co-founder to present the cost, timeline, and
+          dependency trade-offs to the CEO, leading to a clean kill decision.
         </p>
         <dl>
-          <div><dt>My part</dt><dd>Interviews, requirements, prototypes</dd></div>
-          <div><dt>Outcome</dt><dd>Stopped early, saving about six weeks by my estimate</dd></div>
+          <div><dt>Owned</dt><dd>User interviews, scoping, prototyping</dd></div>
+          <div>
+            <dt>Impact</dt><dd>
+              Saved an estimated 6 weeks of engineering time by validating commercial and technical
+              blockers early.
+            </dd>
+          </div>
         </dl>
       </div>
     </section>
@@ -94,17 +96,22 @@ import CurrentlyBuilding from "../components/CurrentlyBuilding.astro";
         <p class="note">Research &amp; team leadership</p>
         <h2>Fujitsu Quantum Simulator Challenge</h2>
         <p>
-          I led a team of three: a chemist, an engineer and me. We started with finding new uses for
-          existing drugs, then chose which molecules were worth simulating.
+          Led a 3-person cross-functional team (chemist, engineer, and me) to shortlist and simulate
+          high-potential drug repurposing candidates. Because large molecules exceed current quantum
+          hardware limits, we broke them into fragments, simulated each piece up to 36 qubits, and
+          recombined the fragment interactions.
         </p>
         <p>
-          Large molecules don’t fit on today’s quantum machines. We split them into pieces,
-          calculated each one and added back how they interact.
+          Asking who could actually use these outputs directly seeded the vision for our drug
+          discovery platform.
         </p>
-        <p>Asking who our numbers could help led to the drug discovery platform.</p>
         <dl>
-          <div><dt>Scale</dt><dd>Up to 36 qubits, run on a simulator</dd></div>
-          <div><dt>Status</dt><dd>Submitted, waiting for the result</dd></div>
+          <div><dt>Owned</dt><dd>Team leadership, molecule scoping, product direction</dd></div>
+          <div>
+            <dt>Scale &amp; Status</dt><dd>
+              Up to 36 qubits (simulated) | Submitted, awaiting results
+            </dd>
+          </div>
           <div>
             <dt>Code</dt><dd>
               <a href="https://github.com/bhargavkcy/qubit_run">My quantum chemistry studies</a>
@@ -113,29 +120,75 @@ import CurrentlyBuilding from "../components/CurrentlyBuilding.astro";
         </dl>
       </div>
     </section>
-    <CurrentlyBuilding expanded />
-    <Muggu />
+    <section class="project" id="myra">
+      <svg
+        class="figure blue"
+        viewBox="0 0 480 380"
+        role="img"
+        aria-label="Diagram. Text, photos and voice recordings are saved in one place, shown as 52 weeks of the year."
+      >
+        <text x="34" y="52">text, photos, voice</text>
+        <rect class="thick" x="50" y="88" width="150" height="62" rx="12"></rect>
+        <path class="thick" d="M72 110h104M72 129h66"></path>
+        <rect class="thick" x="50" y="174" width="150" height="62" rx="12"></rect>
+        <path class="thick" d="M66 226 98 196 122 218 144 202 184 226"></path>
+        <circle class="solid" cx="166" cy="192" r="8"></circle>
+        <rect class="thick" x="50" y="260" width="150" height="62" rx="12"></rect>
+        <path
+          class="thick"
+          d="M74 284v14M91 276v30M108 282v18M125 272v38M142 280v22M159 275v32M176 285v12"></path>
+        <path class="thick" d="M234 205h42m-14-14 14 14-14 14"></path>
+        <text x="446" y="52" text-anchor="end">52 weeks</text>
+        <rect class="thick" x="308" y="88" width="138" height="234" rx="16"></rect>
+        <g class="solid">
+          {
+            Array.from({ length: 52 }, (_, week) => (
+              <circle cx={332 + (week % 4) * 30} cy={109 + Math.floor(week / 4) * 16} r="5" />
+            ))
+          }
+        </g>
+      </svg>
+      <div>
+        <p class="note">Currently building</p>
+        <h2>Myraa (Personal Project)</h2>
+        <p>
+          Built a private memory app that unifies text, screenshots, photos, and voice recordings in
+          one place. Designed around how people actually recall moments—supporting a 52-week browse
+          view alongside search by emotion, person, or keyword when you remember the feeling but not
+          the date.
+        </p>
+        <p>
+          Currently in private beta with 4 active testers. Early feedback surfaced a strong feature
+          pull: 2 of the 4 asked for a way to compile saved moments about someone into a single
+          giftable card for birthdays or anniversaries, which I’m building next.
+        </p>
+        <dl>
+          <div><dt>Owned</dt><dd>End-to-end product, UX, and development</dd></div>
+          <div><dt>Traction</dt><dd>4 beta testers | Next: Shareable memory cards</dd></div>
+        </dl>
+      </div>
+    </section>
     <section class="campus" id="campus">
       <h2>Campus leadership<span>.</span></h2>
       <div class="campus-grid">
         <div>
-          <h3>Lead drafter</h3><p>
-            Student elections had been stopped because of fights. I led the drafting of a student
-            constitution and presented it to three deans. Elections came back the year after I
-            graduated, with online voting.
+          <h3>Student Governance Reform</h3><p>
+            Lead drafter of a new student constitution, pitched directly to university deans. The
+            groundwork paid off—campus elections were officially reinstated the year after I
+            graduated, launching with online voting.
           </p>
         </div>
         <div>
-          <h3>Community co-founder</h3><p>
-            Three friends and I started a community for more than 800 Telugu students. We raised
-            about $12,000 from students, sponsors and alumni. It still holds at least two events a
-            year.
+          <h3>Telugu Student Community</h3><p>
+            Co-founded a community for 800+ Telugu students with three friends and zero budget.
+            Raised ~$12,000 from students, sponsors, and alumni—and it still runs 2+ events a year.
           </p>
         </div>
         <div>
-          <h3>Student mentor</h3><p>
-            I mentored 15 first-year students. I checked their grades, pushed them to join clubs and
-            connected them with faculty and counsellors when they needed support.
+          <h3>Student Mentorship</h3><p>
+            Mentored 15 first-year students across two academic years—tracking their grades, nudging
+            them into clubs, and connecting them with faculty and counsellors when they needed
+            support.
           </p>
         </div>
       </div>

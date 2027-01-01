@@ -5,13 +5,15 @@ export default defineConfig({
   site: "https://bhargavkcy.github.io",
   output: "static",
   integrations: [
-    // Keep the legacy redirect out of the sitemap.
+    // Keep the legacy redirects out of the sitemap.
     sitemap({
-      filter: (page) => !page.endsWith("/cv/"),
+      filter: (page) => !/\/(cv|experience|beyond)\/$/.test(page),
     }),
   ],
   redirects: {
     "/cv/": "/resume/",
+    "/experience/": "/resume/",
+    "/beyond/": "/",
   },
   trailingSlash: "always",
 });
