@@ -10,67 +10,211 @@ import CurrentlyBuilding from "../components/CurrentlyBuilding.astro";
 >
   <section class="wrap highlights" id="work">
     <div class="page-heading"><h1>Selected work<span>.</span></h1><Muggu compact /></div>
-    <div class="projects">
-      <section id="platform">
+    <section class="project" id="platform">
+      <svg
+        class="figure blue"
+        viewBox="0 0 480 380"
+        role="img"
+        aria-label="Diagram. Scientists moved between five to seven separate tools. Our prototype brought two or three of them into one place."
+      >
+        <text x="34" y="52">5–7 tools</text>
+        <path
+          class="thin"
+          d="M62 130 190 105 92 205 205 190 70 290 178 300 62 130M190 105 205 190 178 300"></path>
+        <g class="solid">
+          <rect x="40" y="108" width="44" height="44" rx="10"></rect>
+          <rect x="168" y="83" width="44" height="44" rx="10"></rect>
+          <rect x="70" y="183" width="44" height="44" rx="10"></rect>
+          <rect x="183" y="168" width="44" height="44" rx="10"></rect>
+          <rect x="48" y="268" width="44" height="44" rx="10"></rect>
+          <rect x="156" y="278" width="44" height="44" rx="10"></rect>
+        </g>
+        <path class="thick" d="M246 205h42m-14-14 14 14-14 14"></path>
+        <text x="446" y="52" text-anchor="end">prototype</text>
+        <rect class="thick" x="308" y="88" width="138" height="234" rx="16"></rect>
+        <path class="thin" d="M308 122h138"></path>
+        <g class="solid">
+          <rect x="330" y="142" width="94" height="44" rx="10"></rect>
+          <rect x="330" y="200" width="94" height="44" rx="10"></rect>
+        </g>
+        <rect class="thin dashed" x="330" y="258" width="94" height="44" rx="10"></rect>
+      </svg>
+      <div>
         <p class="note">Product discovery</p>
         <h2>Unified Drug Discovery Platform</h2>
         <p>
-          I interviewed 6+ computational scientists to understand their drug discovery workflows.
-          Some relied on 5–7 different tools to complete a single task.
+          I interviewed five or six computational scientists. They all had the same problem: too
+          much switching between tools. Some used five to seven for a single task.
         </p>
         <p>
-          I mapped their workflows, identified friction points caused by tool switching, defined
-          three core requirements, and built two prototypes to explore a unified platform.
+          I defined three core requirements, and we prototyped one platform. Our first version
+          combined six tools and felt crowded, so we cut it to two or three.
         </p>
         <p id="decision">
-          The biggest challenge was licensing. Tool providers were reluctant to share data or
-          integrate with external platforms. I presented the cost and timeline implications to the
-          CEO and stakeholders. After evaluating the constraints against funding and business
-          priorities, we collectively decided to halt the project.
+          Then tool companies didn’t want to share data or integrate. I suggested stopping. A
+          co-founder and I took our CEO through the cost, time and risk, and we agreed.
         </p>
-      </section>
-      <section id="fujitsu">
+        <dl>
+          <div><dt>My part</dt><dd>Interviews, requirements, prototypes</dd></div>
+          <div><dt>Outcome</dt><dd>Stopped early, saving about six weeks by my estimate</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="project" id="fujitsu">
+      <svg
+        class="figure red"
+        viewBox="0 0 480 380"
+        role="img"
+        aria-label="Diagram. A large molecule is split into pieces, each piece is calculated, and the interactions between them are added back."
+      >
+        <text x="34" y="52">1. split the molecule</text>
+        <path class="thick" d="M60 100 120 76 180 100 240 76 300 100 360 76"></path>
+        <g class="solid">
+          <circle cx="60" cy="100" r="15"></circle><circle cx="120" cy="76" r="15"></circle>
+          <circle cx="180" cy="100" r="15"></circle><circle cx="240" cy="76" r="15"></circle>
+          <circle cx="300" cy="100" r="15"></circle><circle cx="360" cy="76" r="15"></circle>
+        </g>
+        <path class="thin dashed" d="M150 62v56M270 62v56"></path>
+        <text x="34" y="170">2. calculate each piece</text>
+        <path class="thick" d="M60 222 120 198M210 222 270 198M360 222 420 198"></path>
+        <g class="solid">
+          <circle cx="60" cy="222" r="15"></circle><circle cx="120" cy="198" r="15"></circle>
+          <circle cx="210" cy="222" r="15"></circle><circle cx="270" cy="198" r="15"></circle>
+          <circle cx="360" cy="222" r="15"></circle><circle cx="420" cy="198" r="15"></circle>
+        </g>
+        <text x="34" y="292">3. add back how they interact</text>
+        <path class="thick" d="M60 344 120 320 180 344 240 320 300 344 360 320"></path>
+        <g class="solid">
+          <circle cx="60" cy="344" r="15"></circle><circle cx="120" cy="320" r="15"></circle>
+          <circle cx="180" cy="344" r="15"></circle><circle cx="240" cy="320" r="15"></circle>
+          <circle cx="300" cy="344" r="15"></circle><circle cx="360" cy="320" r="15"></circle>
+        </g>
+      </svg>
+      <div>
         <p class="note">Research &amp; team leadership</p>
         <h2>Fujitsu Quantum Simulator Challenge</h2>
         <p>
-          I led a three-person team of chemists and engineers exploring quantum computing for drug
-          repurposing.
+          I led a team of three: a chemist, an engineer and me. We started with finding new uses for
+          existing drugs, then chose which molecules were worth simulating.
         </p>
         <p>
-          We ran molecular simulations using up to 36 qubits and submitted our work to the Fujitsu
-          Quantum Simulator Challenge.
+          Large molecules don’t fit on today’s quantum machines. We split them into pieces,
+          calculated each one and added back how they interact.
         </p>
-        <p>
-          Our focus was practical value: identifying computational bottlenecks in drug research and
-          exploring whether quantum computing could help researchers evaluate existing drugs more
-          efficiently.
-        </p>
-      </section>
-    </div>
+        <p>Asking who our numbers could help led to the drug discovery platform.</p>
+        <dl>
+          <div><dt>Scale</dt><dd>Up to 36 qubits, run on a simulator</dd></div>
+          <div><dt>Status</dt><dd>Submitted, waiting for the result</dd></div>
+          <div>
+            <dt>Code</dt><dd>
+              <a href="https://github.com/bhargavkcy/qubit_run">My quantum chemistry studies</a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
     <CurrentlyBuilding expanded />
     <Muggu />
-    <section class="campus">
+    <section class="campus" id="campus">
       <h2>Campus leadership<span>.</span></h2>
       <div class="campus-grid">
         <div>
           <h3>Lead drafter</h3><p>
-            I led the drafting of our student constitution and presented an election framework to
-            three deans at NIT Nagpur. Students voted the year after I graduated.
+            Student elections had been stopped because of fights. I led the drafting of a student
+            constitution and presented it to three deans. Elections came back the year after I
+            graduated, with online voting.
           </p>
         </div>
         <div>
           <h3>Community co-founder</h3><p>
-            Our community represented more than 800 Telugu students. We raised about $12,000 for
-            cultural events including Sankranti and Ugadi.
+            Three friends and I started a community for more than 800 Telugu students. We raised
+            about $12,000 from students, sponsors and alumni. It still holds at least two events a
+            year.
           </p>
         </div>
         <div>
           <h3>Student mentor</h3><p>
-            I mentored 15 first-year students over two years, advising them on coursework and
-            connecting them with faculty and counsellors when they needed support.
+            I mentored 15 first-year students. I checked their grades, pushed them to join clubs and
+            connected them with faculty and counsellors when they needed support.
           </p>
         </div>
       </div>
     </section>
   </section></BaseLayout
 >
+
+<style>
+  .project {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 6%;
+    align-items: center;
+    border-top: 2px solid;
+    padding-block: clamp(2rem, 4vw, 4rem);
+  }
+  #fujitsu .figure {
+    order: 1;
+  }
+  .project .note {
+    margin: 0 0 0.6em;
+  }
+  .figure {
+    width: 100%;
+    height: auto;
+    fill: none;
+    stroke: var(--paper);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .blue {
+    background: var(--blue);
+  }
+  .red {
+    background: var(--red);
+  }
+  .figure text {
+    font:
+      700 29px Caveat,
+      cursive;
+    fill: var(--paper);
+    stroke: none;
+  }
+  .solid {
+    fill: var(--paper);
+    stroke: none;
+  }
+  .thin {
+    stroke-width: 2;
+  }
+  .thick {
+    stroke-width: 5;
+  }
+  .dashed {
+    stroke-dasharray: 6 7;
+  }
+  dl {
+    margin: 1.5em 0 0;
+    font-size: 0.9em;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 5.5em 1fr;
+    gap: 1em;
+    border-top: 1px solid;
+    padding-block: 0.55em;
+  }
+  dt {
+    font-weight: 700;
+  }
+  dd {
+    margin: 0;
+  }
+  @media (max-width: 760px) {
+    .project {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #fujitsu .figure {
+      order: 0;
+    }
+  }
+</style>

@@ -24,12 +24,7 @@ body {
   font-size: clamp(17px, 1.5vw, 22px);
   line-height: 1.55;
 }
-p:not(.note),
-main li,
-blockquote {
-  text-align: justify;
-  hyphens: auto;
-}
+
 .wrap {
   width: min(94%, 1440px);
   margin: auto;
@@ -326,21 +321,15 @@ ul {
 .job p + p {
   margin-top: 0.8em;
 }
-.projects,
 .campus-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 2rem 5%;
 }
-.projects .note,
 .myra .note,
 .offHours .note {
   margin: 0 0 0.6em;
 }
-.projects section {
-  border-top: 2px solid;
-  padding-block: 1.5em;
-}
+
 .myra {
   background: #802518;
   color: var(--paper);
@@ -527,14 +516,9 @@ small {
   #education {
     display: block;
   }
-  .projects,
   .campus-grid {
-    display: grid;
     grid-template-columns: 1fr;
     gap: 1.5em;
-  }
-  .projects {
-    gap: 0;
   }
   .myra {
     display: block;

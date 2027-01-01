@@ -3,7 +3,11 @@
 Use the approved illustrated cover in src/assets/cover-art.png as the reference.
 Set live Fraunces headlines and DM Sans text on warm paper, with vermilion
 accents and cobalt handwritten notes. The kite, briefcase and molecule
-lead into three chapters. Keep the interactive drum in Beyond work.
+lead into three chapters, told oldest first. Keep the interactive drum in the footer.
+
+Text is left aligned, never justified. On the Work page each project pairs a flat
+cobalt or vermilion diagram with a short story and a list of facts. The résumé page
+is real text so it reads well on a phone, and the PDF stays on one page.
 
 ## Earlier concept and background
 

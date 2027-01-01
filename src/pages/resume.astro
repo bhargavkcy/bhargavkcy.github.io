@@ -1,7 +1,6 @@
 ---
-import { Image } from "astro:assets";
-import firstPage from "../assets/resume-page-1.png";
-import secondPage from "../assets/resume-page-2.png";
+import "@fontsource-variable/dm-sans";
+import { resume } from "../data/resume";
 import { siteConfig } from "../config";
 ---
 
@@ -12,28 +11,79 @@ import { siteConfig } from "../config";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content={`Résumé of ${siteConfig.name}, ${siteConfig.role}.`} />
     <link rel="icon" href="/favicon.svg?v=flower" type="image/svg+xml" />
     <title>Résumé | {siteConfig.name}</title>
   </head>
   <body>
     <main>
       <header>
-        <h1>Bhargav Krishna’s résumé</h1>
-        <a href={siteConfig.resumePdf} download="Bhargav-Krishna-Resume.pdf">Download PDF</a>
+        <div>
+          <h1>{siteConfig.name}</h1>
+          <p>{siteConfig.role}</p>
+          <p>
+            <a href={"mailto:" + siteConfig.email}>{siteConfig.email}</a> ·
+            <a href={siteConfig.linkedin}>LinkedIn</a> · <a href={siteConfig.github}>GitHub</a> ·
+            <a href="/">Portfolio</a>
+          </p>
+        </div>
+        <a class="download" href={siteConfig.resumePdf} download="Bhargav-Krishna-Resume.pdf"
+          >Download PDF</a
+        >
       </header>
-      <Image
-        src={firstPage}
-        alt="Page 1 of the résumé. Education, work experience, campus leadership and product skills."
-        format="webp"
-        quality={95}
-        loading="eager"
-      />
-      <Image
-        src={secondPage}
-        alt="Page 2 of the résumé. Technical and professional skills, volunteering and interests."
-        format="webp"
-        quality={95}
-      />
+      <h2>Experience</h2>
+      {
+        resume.experience.map((job) => (
+          <section>
+            <h3>
+              {job.role}, {job.organization}
+            </h3>
+            <small>{job.period}</small>
+            <ul>
+              {[job.summary, job.result, ...job.bullets].map((line) => (
+                <li>{line}</li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+      <h2>Leadership</h2>
+      {
+        resume.leadership.map((item) => (
+          <section>
+            <h3>
+              {item.role}, {item.organization}
+            </h3>
+            <small>{item.period}</small>
+            <ul>
+              {item.bullets.map((line) => (
+                <li>{line}</li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+      <h2>Education</h2>
+      {
+        resume.education.map((item) => (
+          <section>
+            <h3>{item.institution}</h3>
+            <small>{item.period}</small>
+            <p>{item.degree}</p>
+            <p>
+              {item.details} {resume.volunteering}
+            </p>
+          </section>
+        ))
+      }
+      <h2>Skills</h2>
+      {
+        resume.skills.map((skill) => (
+          <p>
+            <strong>{skill.group}:</strong> {skill.items.join(", ")}
+          </p>
+        ))
+      }
     </main>
   </body>
 </html>
@@ -43,33 +93,70 @@ import { siteConfig } from "../config";
     color-scheme: only light;
     background: #fff;
     color: #181818;
-    font-family: system-ui, sans-serif;
+    font:
+      1rem/1.5 "DM Sans Variable",
+      sans-serif;
   }
   main {
-    max-width: 56rem;
+    max-width: 48rem;
     margin-inline: auto;
+    padding: 1.5rem 1rem 4rem;
   }
   header {
     display: flex;
-    align-items: baseline;
+    align-items: start;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    padding: 1rem 0;
+    gap: 1rem;
+  }
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
   }
   h1 {
-    font-size: clamp(1rem, 4vw, 1.25rem);
-    margin: 0;
+    font-size: 2rem;
+    line-height: 1.15;
+  }
+  h2 {
+    font-size: 1.3rem;
+    border-bottom: 1px solid;
+    margin: 2.2rem 0 1rem;
+    padding-bottom: 0.25rem;
+  }
+  h3 {
+    font-size: 1.05rem;
+  }
+  section + section {
+    margin-top: 1.5rem;
+  }
+  small {
+    color: #555;
+    font-size: 0.9rem;
+  }
+  ul {
+    margin: 0.4rem 0 0;
+    padding-left: 1.2rem;
+  }
+  li + li,
+  h2 ~ p + p {
+    margin-top: 0.35rem;
   }
   a {
     color: #173baa;
   }
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid #ddd;
-    box-sizing: border-box;
-    margin-bottom: 1rem;
+  .download {
+    background: #173baa;
+    color: #fff;
+    padding: 0.6rem 1rem;
+    border-radius: 2rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  @media print {
+    .download {
+      display: none;
+    }
   }
 </style>

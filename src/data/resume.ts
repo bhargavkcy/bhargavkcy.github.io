@@ -15,14 +15,14 @@ export const resume = {
       organization: "Quantum Integrated Machines",
       url: "https://qimlabs.com/",
       summary:
-        "I led a three-person team of chemists and engineers exploring the business case for quantum computing in drug repurposing. We ran molecular simulations of up to 36 qubits and submitted our results to the Fujitsu Quantum Simulator Challenge.",
+        "I led a three-person team (a chemist, an engineer and me) exploring the business case for quantum computing in drug repurposing. We simulated molecules using up to 36 qubits and submitted our results to the Fujitsu Quantum Simulator Challenge.",
       result:
         "Our findings led to the Unified Drug Discovery Platform project. I led user research, defined the product requirements and built two prototypes.",
       detailLabel: "Research, interviews and prototypes",
       bullets: [
-        "Evaluated three quantum computing and AI applications in life sciences against user needs, market size and technical feasibility. Selected one for further research with industry and academic experts.",
-        "Interviewed more than six computational scientists. Some needed five to seven tools for a single task. I mapped their workflows and identified three core requirements for a unified platform.",
-        "Compared competing products and presented a SWOT analysis to our CEO. Given the licensing barriers, integration costs and competing priorities, I suggested stopping development. The team agreed, saving an estimated six weeks of engineering time.",
+        "Evaluated four quantum computing and AI applications in life sciences against user needs, market size and technical feasibility. Selected one for further research with industry and academic experts.",
+        "Interviewed five or six computational scientists. Some needed five to seven tools for a single task. I mapped their workflows and identified three core requirements for a unified platform.",
+        "Compared competing products and presented a SWOT analysis to our CEO. Given the licensing barriers and integration costs, I suggested stopping development. The team agreed, saving an estimated six weeks of engineering time.",
         "Implemented three hybrid quantum-classical algorithms, including VQE and SQD, across at least five molecules. Benchmarked speed and accuracy against DMRG, CCSD(T) and DFT.",
       ],
     },
@@ -34,7 +34,7 @@ export const resume = {
       summary:
         "I contributed to research projects combining AI and quantum computing while helping launch the company’s education academy.",
       result:
-        "For the first cohort, I managed marketing, the landing page, payments and student support.",
+        "I managed marketing, the landing page, payments and student support. Between 40 and 50 people joined our first webinar. When the cohort didn’t go ahead, I called each student and handled the refunds.",
       detailLabel: "Technical and design work",
       bullets: [
         "Implemented FMO-VQE and classical shadow tomography as part of the research team.",
@@ -46,7 +46,7 @@ export const resume = {
       role: "Associate – Risk Consulting",
       organization: "PwC India",
       summary:
-        "I investigated more than 60 security alerts a day across a client environment with over 20 critical systems.",
+        "I triaged more than 60 security alerts a day across a client environment with over 20 critical systems.",
       result:
         "Our team reduced both incident response and resolution times by 30%, met 99% of service targets and maintained continuous monitoring.",
       detailLabel: "Tools and client reports",
@@ -64,15 +64,16 @@ export const resume = {
       bullets: [
         "I led the drafting of the student constitution and election commission framework. I presented the proposal, which ran to more than 20 pages, to three deans.",
         "Following consultations with student representatives, I proposed three new council roles to improve representation for over 3,500 students.",
+        "Elections returned the year after I graduated, with online voting. I also proposed a student-run placement model, which was accepted in part. Each department now elects a student to bring in recruiters.",
       ],
     },
     {
-      period: "Aug 2023 – May 2024",
+      period: "2023 – May 2024",
       role: "Co-Founder",
       organization: "Telugu student community (VNIT_TSS), NIT Nagpur",
       bullets: [
-        "I co-founded a cultural community representing more than 800 Telugu students. We raised approximately $12,000 through student contributions and sponsorships.",
-        "I directed three major events, including Sankranti and Ugadi, each attended by more than 1,200 people.",
+        "I co-founded a cultural community representing more than 800 Telugu students. We raised about $12,000 from students, sponsors and alumni.",
+        "I directed four events, including Sankranti and Ugadi. Three drew more than 1,200 people each, and the fourth drew between 800 and 1,000.",
       ],
     },
     {

@@ -2,6 +2,28 @@
 import Muggu from "../components/Muggu.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CurrentlyBuilding from "../components/CurrentlyBuilding.astro";
+import { siteConfig } from "../config";
+
+const results = [
+  [
+    "6 weeks",
+    "of engineering saved, by my estimate, when I suggested stopping a product I’d helped prototype.",
+    "/work/#platform",
+    "The drug discovery platform",
+  ],
+  [
+    "36 qubits",
+    "simulated by the team of three I led in the Fujitsu Quantum Simulator Challenge.",
+    "/work/#fujitsu",
+    "The Fujitsu challenge",
+  ],
+  [
+    "$12,000",
+    "raised for a student community I co-founded. It’s still running.",
+    "/work/#campus",
+    "Campus leadership",
+  ],
+];
 ---
 
 <BaseLayout>
@@ -9,21 +31,18 @@ import CurrentlyBuilding from "../components/CurrentlyBuilding.astro";
     <section class="cover">
       <div class="intro">
         <h1>Hi, I’m<br />Bhargav<span>.</span></h1>
+        <p class="role">{siteConfig.role}</p>
         <p>
-          I started my career in risk consulting at PwC. Then I took a risk of my own and joined a
-          quantum AI startup.
+          I work where quantum computing meets drug discovery. I talk to scientists, turn what I
+          hear into prototypes and help decide what’s worth building.
         </p>
         <p>
-          I taught myself quantum computing through research papers and went on to lead a team in
-          the Fujitsu Quantum Simulator Challenge.
-        </p>
-        <p>
-          That experience pulled me towards product discovery. I interviewed customers, spoke with
-          stakeholders and built two prototypes to solve real problems.
+          Before this, I was in risk consulting at PwC. I joined a quantum startup as an intern,
+          taught myself the field from research papers, and three months later I was leading a team.
         </p>
         <div class="actions">
-          <a class="button" href="/story/">Read my story →</a>
-          <a href="/work/">See my work →</a>
+          <a class="button" href="/work/">See my work →</a>
+          <a href="/story/">Read my story →</a>
         </div>
       </div>
       <div
@@ -35,6 +54,17 @@ import CurrentlyBuilding from "../components/CurrentlyBuilding.astro";
     </section>
 
     <Muggu />
+    <section class="results" aria-label="Selected results">
+      {
+        results.map(([figure, text, href, label]) => (
+          <div>
+            <h2>{figure}</h2>
+            <p>{text}</p>
+            <a href={href}>{label} →</a>
+          </div>
+        ))
+      }
+    </section>
     <CurrentlyBuilding />
   </div>
 </BaseLayout>
@@ -59,3 +89,30 @@ import CurrentlyBuilding from "../components/CurrentlyBuilding.astro";
   redirectOldSection();
   window.addEventListener("hashchange", redirectOldSection);
 </script>
+
+<style>
+  .intro .role {
+    font-weight: 700;
+    color: var(--red);
+  }
+  .results {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem 5%;
+    margin-bottom: clamp(2rem, 4vw, 4rem);
+  }
+  .results h2 {
+    font-size: clamp(2.3rem, 4vw, 60px);
+  }
+  .results p {
+    margin: 0.6em 0;
+  }
+  .results a {
+    color: var(--blue);
+  }
+  @media (max-width: 760px) {
+    .results {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
